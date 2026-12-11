@@ -7,7 +7,7 @@ import { ingestToPinecone } from "@/lib/rag/ingestData";
 async function main() {
   try {
     // Assure-toi que le chemin correspond bien à l'emplacement de ton CV
-    const chunks = await pdfChunking("doc/CV_NOUREDDINE_ELFATIMI.pdf");
+    const chunks = await pdfChunking("cv/CV_NOUREDDINE_ELFATIMI.pdf");
     
     // Si tu veux vérifier les chunks avant d'ingérer, décommente la ligne suivante :
     // console.log(chunks); return;

@@ -524,3 +524,419 @@ premier bouton. Les bords inférieurs sont 727 et 793 px, tous deux hors du prem
 écran. Aucune nouvelle exécution applicative. Les 34 PNG d’origine totalisent
 5 133 409 octets. Intégrité, dimensions et correspondance avec les liens vérifiées.
 La validation autorise leur versionnement avec PLAN et QA sur `feat/portfolio-redesign`.
+
+## L01
+
+**16 décembre 2026 · Conversation 04 · Revue humaine attendue.**
+[Décision E02 et périmètre](PLAN.md). Les [32 PNG](captures/L01/working-01/)
+décrivent le travail local `working-01`. Aucun commit ne contient encore le rendu.
+
+### Journal de L01
+
+| Date et contexte | ID | Statut | Résultat sur working-01 |
+| --- | --- | --- | --- |
+| 2026-12-16, dépôt | GIT-01 | Réussi | Branche et HEAD inchangés, index vide, cinq fichiers applicatifs dont un nouveau, PLAN, QA et 32 PNG. Détail ci-dessous. |
+| 2026-12-16, copie isolée | RUN-01 | Réussi | `pnpm test`, sortie 0. Vitest 13,96 s, 11 suites suivies sur 11, 74/74, aucun ignoré. Stderr attendu des cas négatifs. Même résultat que P03. |
+| 2026-12-16, copie isolée | RUN-02 | Réussi | `pnpm exec tsc --noEmit --incremental false`, sorties 0, aucun diagnostic avant et après le dernier build (24,24 s et 20,12 s). |
+| 2026-12-16, paramètres fictifs | RUN-03 | Réussi | `pnpm build`, sortie 0 en 29,70 s. Compilation 16,4 s, 4/4 pages générées. Comme en P03, routes statiques `/` et `/_not-found`, dynamique `/api/chat`, typage sauté (T01). |
+| 2026-12-16, prérequis | RUN-04 | Bloqué | T02. `pnpm lint` non lancé. Pas de commande ESLint dans le PATH ou les binaires locaux, ni dépendance directe ou configuration dédiée suivie. |
+| 2026-12-16, premier passage | VIS-01 | Échoué | Branche GitHub du schéma sous le lanceur à 390 et dernier mot du résumé isolé. Reprise de la largeur du dessin, des espacements et des retours à la ligne. |
+| 2026-12-16, Chromium | RUN-05 | Réussi | Aucune exception, erreur d’hydratation, ressource absente, alerte console ou requête imprévue pendant les parcours finaux, y compris bascule de thème et chat. |
+| 2026-12-16, matrice | RESP-01 | Échoué | Document entier, A03 et A04 préexistantes. Aucun excès de largeur du Header ou du Hero, aucun texte sous le lanceur au sommet. |
+| 2026-12-16, comparaison finale | VIS-01 | Réussi | 16 premiers écrans comparés, schéma dégagé à 390, contrôle du reste de la page et des états ciblés. Avis graphique à recueillir. |
+| 2026-12-16, clavier | A11Y-01 | Échoué | Parcours L01 réussi. Le chat fermé reste tabulable et le focus peut sortir de la modal. A09 et A10. |
+| 2026-12-16, couleurs | A11Y-02 | Échoué | Paires L01 mesurées conformes aux objectifs. A06 et A08 persistent hors lot. |
+| 2026-12-16, mouvement | A11Y-03 | Échoué | Nom net et navigation adaptée. Transitions de 150 ms du chat toujours actives en mouvement réduit. |
+| 2026-12-16, zoom et cibles | A11Y-04 | Échoué | Lecture, menu et téléchargement accessibles à 200 %. Cibles du chat encore inférieures à 44 px. |
+| 2026-12-16, Header et Hero | UI-01 | Réussi | Couleurs sémantiques locales, deux thèmes et police système vérifiés. Contrastes ci-dessous. |
+| 2026-12-16, identité | UI-02 | Réussi | Un h1 dès le HTML, portrait, métier et accès projets visibles dans 16/16 cas. |
+| 2026-12-16, navigation | UI-03 | Réussi | Signature, six ancres et menu testés. Aucun nouvel accès CV. |
+| 2026-12-16, assistant | UI-04 | Réussi | Question, sources éventuelles et réponse progressive lisibles avec ou sans dessin. Profils et contact conservés. Aucun nouveau déclencheur. |
+
+### Version testée et isolation
+
+- Windows 10, relevés en UTC le 16 décembre, fuseau de travail Africa/Casablanca.
+  Node 24.14.0, pnpm 10.34.5, Next 16.2.6, Python 3.14.3, Playwright 1.62.0,
+  Chromium 151.0.7922.34 sans interface. Base `feat/portfolio-redesign` à
+  `788d7efaee41cf6d36c385c4f6b6419324efa5f1`, identique hors documentation à
+  `d613cd374ab8df495978af864c4b27bbfb5b6f8f`. Arbre initial propre.
+- Archive Git extraite hors dépôt. Dépendances locales copiées, jonctions
+  pnpm recréées. Avant exécution, contrôle des scripts, des simulations réseau
+  et des suites découvertes. Aucun fichier d’environnement, `app/chat`, test
+  local du retriever ou cache Next initial. Variables système sélectionnées,
+  pnpm hors ligne, télémétrie coupée, paramètres fictifs de [P03](#p03) pour
+  le seul processus de build. Aucune installation.
+- Superposition de tous les changements applicatifs suivis et non suivis,
+  aucune suppression. Préfixes SHA-256 comparés au dépôt avant et après build.
+  `app/globals.css` → `b416ed83c877`, `app/layout.tsx` → `98e47d2a9bcf`,
+  `components/header.tsx` → `9a001384874a`, `components/hero.tsx` → `8a63f030c05e`,
+  nouveau `components/assistant-diagram.tsx` → `5da3839bbe0e`.
+- Origine locale `http://127.0.0.1:18314/`. Avant navigation, Playwright
+  sert le HTML prérendu et ses ressources locales, neutralise Analytics,
+  bloque les service workers et refuse le reste. Aucun serveur Next actif.
+  GET du chat simulé avec liste vide une fois par montage de la matrice.
+  Aucun historique réel, aucun service externe, aucune Preview ni production.
+  Le contrôle du téléchargement utilise un serveur local limité au PDF public.
+- Un passage intermédiaire a rencontré un HTML indisponible pendant la
+  reconstruction. Mesures écartées et matrice entière rejouée sur la sortie
+  finale. Le premier essai de téléchargement intercepté a été annulé par
+  Chromium. Reprise en boucle locale et capture complète du zoom via CDP.
+
+### Comparaison du premier écran
+
+Même viewport CSS, thème système vérifié, anglais en-US, DPR 1, zoom 100 %,
+menu et chat fermés, défilement nul. Attendre l’hydratation, le GET simulé,
+`document.fonts.ready`, le décodage des images puis 350 ms. Vérifier dans le
+DOM les textes exacts E02 et le lien « View selected work » vers `#projects`.
+Les colonnes numériques valent pour les deux thèmes, en px CSS.
+
+| Format | Clair | Sombre | Bas du lien projets P03 → L01 | Document scrollWidth / clientWidth | Haut de #projects L01 |
+| --- | --- | --- | ---: | ---: | ---: |
+| 320 × 568 | [P03](captures/P03/d613cd3/320x568-light-hero.png) → [L01](captures/L01/working-01/320x568-light-hero.png) | [P03](captures/P03/d613cd3/320x568-dark-hero.png) → [L01](captures/L01/working-01/320x568-dark-hero.png) | 793 → 434,41 | 358 / 320 | 7 073,03 |
+| 360 × 740 | [P03](captures/P03/d613cd3/360x740-light-hero.png) → [L01](captures/L01/working-01/360x740-light-hero.png) | [P03](captures/P03/d613cd3/360x740-dark-hero.png) → [L01](captures/L01/working-01/360x740-dark-hero.png) | 736 → 443,72 | 360 / 360 | 6 807,97 |
+| 360 × 800 | [P03](captures/P03/d613cd3/360x800-light-hero.png) → [L01](captures/L01/working-01/360x800-light-hero.png) | [P03](captures/P03/d613cd3/360x800-dark-hero.png) → [L01](captures/L01/working-01/360x800-dark-hero.png) | 736 → 443,72 | 360 / 360 | 6 807,97 |
+| 390 × 844 | [P03](captures/P03/d613cd3/390x844-light-hero.png) → [L01](captures/L01/working-01/390x844-light-hero.png) | [P03](captures/P03/d613cd3/390x844-dark-hero.png) → [L01](captures/L01/working-01/390x844-dark-hero.png) | 643 → 450,66 | 390 / 390 | 6 560,16 |
+| 768 × 1024 | [P03](captures/P03/d613cd3/768x1024-light-hero.png) → [L01](captures/L01/working-01/768x1024-light-hero.png) | [P03](captures/P03/d613cd3/768x1024-dark-hero.png) → [L01](captures/L01/working-01/768x1024-dark-hero.png) | 510 → 447,75 | 768 / 768 | 4 904,75 |
+| 1024 × 768 | [P03](captures/P03/d613cd3/1024x768-light-hero.png) → [L01](captures/L01/working-01/1024x768-light-hero.png) | [P03](captures/P03/d613cd3/1024x768-dark-hero.png) → [L01](captures/L01/working-01/1024x768-dark-hero.png) | 599 → 562,52 | 1024 / 1024 | 3 553,75 |
+| 1440 × 900 | [P03](captures/P03/d613cd3/1440x900-light-hero.png) → [L01](captures/L01/working-01/1440x900-light-hero.png) | [P03](captures/P03/d613cd3/1440x900-dark-hero.png) → [L01](captures/L01/working-01/1440x900-dark-hero.png) | 570 → 572,69 | 1440 / 1440 | 3 508,25 |
+| 1920 × 1080 | [P03](captures/P03/d613cd3/1920x1080-light-hero.png) → [L01](captures/L01/working-01/1920x1080-light-hero.png) | [P03](captures/P03/d613cd3/1920x1080-dark-hero.png) → [L01](captures/L01/working-01/1920x1080-dark-hero.png) | 570 → 572,69 | 1920 / 1920 | 3 508,25 |
+
+À 320 × 568, le lien mesure 162,5 × 48 px, de y=386,41 à 434,41.
+Le lanceur commence à y=484. Les deux actions et les profils sont lisibles.
+Le courriel de Contact finit toujours à x=358,27. À 320, seule cette section
+dépasse. À 360, le texte atteint la marge sans élargir le document.
+Aucun rognage ajouté. Contrôles complémentaires sur 21 largeurs de 319 à 1280,
+dont 357/358/359, 639/640/641, 767/768/769 et 1023/1024/1025.
+Sur ces largeurs, aucun excès horizontal mesuré dans les deux zones L01.
+
+Balayage géométrique des fragments de texte par pas de 40 px jusqu’en bas,
+complété par des parcours de la page à 320, 390 et 1440 dans les deux thèmes.
+A04 peut encore toucher du texte en défilant, y compris dans la partie basse
+du Hero à 320 et au Footer à 390. Les intersections sont des risques ponctuels.
+Aucune détectée à 1440 et 1920. Pages entières après modification à
+[390 clair](captures/L01/working-01/390x844-light-full.png),
+[390 sombre](captures/L01/working-01/390x844-dark-full.png),
+[1440 clair](captures/L01/working-01/1440x900-light-full.png) et
+[1440 sombre](captures/L01/working-01/1440x900-dark-full.png).
+
+**Critique.** À 1440, le nom sur deux lignes domine et la photo de 112 px
+libère la seconde colonne. Le fond clair reste proche de Skills. En sombre,
+la rupture avec la palette précédente y est plus visible. Le lanceur bleu
+conserve une forte présence dans les deux thèmes. À 390, la photo de 78 px
+et les deux actions tiennent ensemble au premier écran. Le dessin se lit en
+entier après un court défilement, en [clair](captures/L01/working-01/390x844-light-diagram.png)
+et en [sombre](captures/L01/working-01/390x844-dark-diagram.png).
+L’empilement repousse le début de Projects de 187 px à 390 et de 452,5 px à
+768. La hauteur de Skills reste celle de P03 à chaque format. L’ordre reste
+inchangé jusqu’à L02. Le chemin direct vers les projets est donc important.
+
+### Détail UI et accessibilité
+
+**UI-01 et A11Y-02.** Les variables existantes prennent leurs valeurs L01
+dans `.portfolio-intro`. `light-dark()` suit le `color-scheme` existant.
+Sur cette machine, `FontFace` avec `local()` ne trouve ni IBM Plex Sans ni
+Geist. Les ressources internes de Next ne sont pas une famille installée
+pour le site. Aucun téléchargement. CDP confirme Segoe UI Bold pour le nom
+et la signature, Segoe UI Semibold pour le métier, dans les deux thèmes.
+Les autres systèmes peuvent rendre une autre police et d’autres retours à la ligne.
+
+À 390, couleurs calculées et couches de fond compositées sur canvas sRGB,
+méthode de luminance de P03, hors anticrénelage. Contrastes arrondis.
+
+| Paire rendue | Clair | Sombre |
+| --- | ---: | ---: |
+| Nom, signature et contact sur la toile | 13,67 | 16,50 |
+| Work, métier et focus sur la toile | 5,16 | 8,80 |
+| Résumé et profils | 5,52 | 9,33 |
+| Texte de View selected work sur pétrole | 5,49 | 8,80 |
+| Titre du schéma sur sa surface | 12,54 | 13,25 |
+| Explication des sources | 5,06 | 7,49 |
+| If needed et traits | 4,73 | 7,07 |
+| Organisme de certification, inchangé | 2,68 | 8,35 |
+| Icône blanche du lanceur, inchangée | 7,72 | 3,44 |
+| Accueil du chat / croix, inchangés | 1,00 / ≈ 1,00 | 18,85 / 1,00 |
+
+**UI-02, UI-04 et A11Y-03.** À 390, les deux thèmes sans JavaScript rendent
+le même premier écran que les captures hydratées, SHA-256 identiques par thème.
+Avec ou sans réduction, opacité 1, filtre, transformation et animation absents
+du h1 et de son suffixe. Défilement doux remplacé par `auto` sous `reduce`.
+Dans l’arbre Chromium en anglais, main, navigation Main, région au nom de
+l’auteur, un h1, six h2, 22 h3 et deux h4. La photo adjacente a une alternative
+vide pour éviter la répétition du nom. GitHub, LinkedIn et Email conservent
+leurs destinations, contrôlées sans visite. Le texte de la figure expose
+la question, le recours facultatif au CV ou aux fichiers GitHub et la réponse
+qui apparaît progressivement. Le dessin statique est exclu de l’arbre.
+Titre et description des métadonnées conformes à E02.
+
+**UI-03 et A11Y-01.** À 320 clair, 390 sombre et 1440 clair, signature vers
+`/` et deux liens du Hero par clic et Entrée. Après activation au clavier,
+Tab poursuit dans Projects ou Contact. Six destinations de navigation
+par clic, clavier et accès direct depuis un contexte vierge. Les sections
+arrivent à moins de 1 px du bord inférieur du Header, haut de 60 px puis
+72 px à partir de 768. Le h2 Projects commence à y=156,03, 156,16 et
+132,25 respectivement. Voir les ancres à
+[390](captures/L01/working-01/390x844-dark-projects-anchor.png) et
+[1440](captures/L01/working-01/1440x900-light-projects-anchor.png).
+
+[Menu clair](captures/L01/working-01/390x844-light-menu.png) et
+[menu sombre](captures/L01/working-01/390x844-dark-menu.png). En mode compact,
+Tab saute les liens repliés. Maj + Tab revient au bouton. Espace ouvre,
+Tab atteint Work, Échap ferme et rend le focus au bouton. Entrée ouvre
+également et la sélection ferme. Nom Open navigation ou Close navigation,
+`aria-expanded` synchronisé et cible unique `main-links`.
+Anneau de 2 px décalé de 3 px sur le [bouton](captures/L01/working-01/390x844-dark-focus-nav.png)
+et sur [Work](captures/L01/working-01/1440x900-light-focus-nav.png).
+
+**A11Y-04.** Zoom réel `chrome.tabs.setZoom` et `getZoom` à 2, confirmé par
+CDP. De 1418 × 802 à 709 × 401 CSS, DPR 2, largeur du document 709.
+[Clair](captures/L01/working-01/709x401-light-zoom200-hero.png) et
+[sombre](captures/L01/working-01/709x401-dark-zoom200-hero.png).
+Les actions demandent un défilement à ce zoom. Menu, Contact (h2 à y=119,75),
+téléchargement existant avec SHA-256 identique au fichier public, ouverture,
+saisie et Échap dans le chat réussis. À zoom normal, bouton du menu
+44 × 44, liens et profils au moins 44 × 44, actions hautes de 48 px.
+
+**Contrôle indirect du chat.** À 390 dans les deux thèmes, panneau de
+358 × 812. [Accueil clair](captures/L01/working-01/390x844-light-chat.png)
+et [sombre](captures/L01/working-01/390x844-dark-chat.png). Clic et Entrée,
+fermeture par Échap, croix et clic extérieur, brouillon conservé. Un POST
+simulé par thème, deux clés attendues, réponse Markdown fictive rendue et
+conservée à la réouverture. Aucun test de persistance serveur ou de cadence
+du flux. Comme en P03, la croix (28 × 28) et le champ (274 × 36) restent
+tabulables panneau fermé. Maj + Tab sort vers le footer, Échap peut laisser
+le focus caché. Cible `portfolio-assistant` absente, envoi 36 × 36. L-IA reste
+à instruire. Aucun essai avec appareil physique, lecteur d’écran, autre moteur
+ou variante intégrée. Ces relevés ne constituent pas une certification.
+
+**Intégrité.** Relecture de `git status --short --branch --untracked-files=all`,
+`git rev-parse HEAD`, des diffs suivis et indexés et des ajouts. Les deux
+`git diff --check` avec et sans `--cached` sortent à 0. Avertissements LF vers
+CRLF sur les fichiers texte. `tsconfig.tsbuildinfo` et `next-env.d.ts`
+inchangés dans le dépôt. Un journal graphique temporaire de Chromium a été
+déplacé hors dépôt. Les 34 captures de P03 restent intactes. Les 32 PNG L01
+totalisent 4 272 455 octets, dimensions et empreintes distinctes vérifiées.
+Aucune mise en index, publication ou généralisation des propositions de DESIGN.
+
+## L01.1
+
+**16 décembre 2026 · Conversation 04.2 · Revue humaine attendue.**
+La revue 04.1 a identifié L01-R01. Le résultat UI-03 de [working-01](#l01)
+couvrait la destination et le défilement. Il ne mesurait pas la continuité
+du document lors de l’activation de la signature. Les résultats ci-dessous
+complètent ce contrôle. [Preuves working-02](captures/L01/working-02/).
+
+### L01-R01 · Comparaison sur trois builds locaux
+
+Sur Chromium, **working-01 perd le brouillon à chaque activation testée**.
+Le lien HTML vers la racine recharge la page, le chat s’initialise de nouveau et
+redemande l’historique. Les témoins sans navigation isolent la cause.
+Le défaut de continuité est une régression de L01. Les écarts de défilement,
+de fragment et de fermeture du menu de P03 sont distincts.
+
+**Reproduction.** Contexte vierge par essai, 390 × 844 sombre puis
+1440 × 900 clair. Après hydratation et GET fictif, ouvrir le chat, saisir
+« QA fictive 042 » sans envoi, fermer par Échap, effectuer le parcours,
+puis rouvrir et comparer la valeur du champ. Pour le témoin, rouvrir
+immédiatement. Pour la racine, défiler à y=560 sans fragment. Pour le
+parcours Hero, suivre le lien vers les projets après fermeture. Pour l’accès
+direct, charger `/#projects` avant d’ouvrir le chat.
+
+- Clic puis essai indépendant par Entrée pour chaque départ, mouvement réduit.
+  Sur mobile, ouvrir aussi le menu au clavier, Tab sur le premier lien puis
+  deux Maj + Tab vers la signature. Stabiliser le défilement de départ avant
+  activation. Refaire le parcours Hero au clic en mouvement normal, menu
+  ouvert à 390. Soit deux témoins et quatorze activations par version.
+- Compter les requêtes de type `document` et les GET de `/api/chat` dès le
+  départ. Vérifier aussi `performance.timeOrigin`, l’URL, `scrollY`, le focus
+  et la visibilité des liens avant de rouvrir. Les totaux incluent le premier
+  chargement. Un seul document signifie que l’origine temporelle est restée
+  identique. Les requêtes de composants React sont comptées séparément.
+  En P03, trois requêtes RSC pour le témoin et l’accès direct, quatre
+  pour les autres parcours. Aucune sur les deux versions L01.
+  Aucun POST. Positions en px CSS dans l’ordre mobile puis ordinateur.
+
+| Version et départ | Brouillon | Documents / GET | URL finale | y final |
+| --- | --- | --- | --- | --- |
+| Chaque version, témoin à la racine | Conservé | 1 / 1 | `/` | 0 / 0 |
+| P03, racine défilée | Conservé | 1 / 1 | `/` | 560 / 560 |
+| P03, lien du Hero | Conservé | 1 / 1 | `/` | 6 373 / 3 468 |
+| P03, accès direct | Conservé | 1 / 1 | `/#projects` | 0 / 0 |
+| working-01, chacun des trois départs | Perdu | 2 / 2 | `/` | 0 / 0 |
+| working-02, chacun des trois départs | Conservé | 1 / 1 | `/` | 0 / 0 |
+
+**Focus et menu.** Dans les témoins, Échap laisse le focus sur la saisie
+masquée (A09). Après activation, P03 garde le focus sur la signature et le
+menu mobile ouvert s’il l’était. working-01 repart sur `body`, menu fermé.
+working-02 replie le menu et garde le focus sur la signature, avec anneau
+au clavier. Voir [mobile](captures/L01/working-02/390x844-dark-signature.png),
+[ordinateur](captures/L01/working-02/1440x900-light-signature.png) et
+[brouillon à la réouverture](captures/L01/working-02/390x844-dark-draft.png).
+
+À 767 px, Tab, Tab, Espace, Tab placent le focus sur le premier lien.
+Sur P03, le passage à 768 le perd au profit de `body` et Échap reste sans
+effet au retour. Sur les deux versions L01, Work reste visible et ciblé
+[à 768](captures/L01/working-02/768x844-light-resize.png) puis
+[à 767](captures/L01/working-02/767x844-light-resize.png). Le menu reste
+ouvert au retour, Échap le replie et rend le focus au bouton. Aucune
+correction de cette bascule.
+
+**Choix technique.** Seule la signature de [Header](../../components/header.tsx)
+change. `Link` garde `href="/"`, le nom et les classes. Un premier essai
+avec fermeture et défilement explicite conservait encore le fragment en
+accès direct. Un deuxième limité aux URL sans paramètres laissait
+`/?qa=1#projects` en place. Dans la version finale, `onNavigate` ferme le
+menu et, sur le chemin `/`, remplace la navigation du routeur par un retour
+local au sommet. `pushState` ajoute une entrée uniquement pour retirer un
+fragment ou des paramètres. `scrollTo(0, 0)` suit le comportement CSS.
+Le préchargement de la racine est désactivé. Les autres chemins restent
+du ressort de Next. Aucun changement du chat ou stockage du brouillon.
+
+### Isolation et intégrité des versions
+
+- Windows 10, 16 décembre 2026 UTC, fuseau de travail Africa/Casablanca.
+  Node 24.14.0, pnpm 10.34.5, Next 16.2.6, Python 3.14.3, Playwright 1.62.0,
+  Chromium 151.0.7922.34 sans interface. Archives hors dépôt de
+  `d613cd374ab8df495978af864c4b27bbfb5b6f8f` pour P03 et
+  `788d7efaee41cf6d36c385c4f6b6419324efa5f1` pour L01. Superposition des
+  modifications locales suivies et non suivies de L01, dont le schéma.
+  Dépendances locales copiées ou reliées par liens physiques à la copie QA
+  isolée de même lockfile, jonctions pnpm internes. Aucun fichier d’environnement,
+  cache Next initial, `app/chat` ou test ignoré du retriever. Mocks et onze
+  suites vérifiés. Environnement restreint, pnpm hors ligne, télémétrie
+  désactivée et paramètres fictifs de [P03](#p03) pour les builds.
+- Contrôle SHA-256 avant et après build. P03 comparé à son archive, Header
+  `b35095b8a3d7`. Les cinq empreintes de working-01 concordent avec le relevé
+  précédent. Pour working-02, seul le Header passe de `9a001384874a` à
+  `cb801991a629`. CSS `b416ed83c877`, layout `98e47d2a9bcf`, Hero
+  `8a63f030c05e` et schéma `5da3839bbe0e` inchangés. Le premier build de
+  chaque copie réécrit uniquement `next-env.d.ts` parmi les fichiers suivis.
+- Origine `http://127.0.0.1:18442/`. Interception Playwright avant navigation,
+  service workers du site bloqués, GET du chat simulé par `[]`, POST interdit,
+  Analytics neutralisé, autres requêtes refusées par défaut. HTML, ressources
+  et réponses RSC de la racine servis depuis le build correspondant
+  (`index.rsc`, segments et métadonnées). Un serveur en boucle locale sert
+  uniquement le PDF existant au contrôle de zoom. Aucun serveur Next actif.
+  Ces observations portent sur le client hydraté avec sorties statiques.
+  Routage serveur, caches distants, Preview, production et services réels
+  non vérifiés. Aucun identifiant ni historique réel recueilli.
+- Lors d’un essai intermédiaire, le filtre de chemins a rejeté un fichier
+  JavaScript généré dont le nom finissait par `..js`. Hydratation bloquée.
+  Essais écartés puis rejoués avec correspondance exacte aux fichiers
+  présents sous `.next/static` dans la copie. Les essais sans JavaScript
+  signalent le blocage attendu du script par Chromium.
+
+### Journal du 16 décembre 2026 · L01.1
+
+| Contrôle | Statut | Observation et portée |
+| --- | --- | --- |
+| UI-03 · reprise working-01 | Échoué | L01-R01 reproduit sur 14/14 activations, deux témoins réussis. |
+| UI-03 · essais intermédiaires | Échoué | Fragment conservé en entrée directe, puis cas avec paramètres non résolu. |
+| GIT-01 | Réussi | `feat/portfolio-redesign`, HEAD `788d7ef` inchangé. Index vide. État, diffs, ajouts et deux `diff --check` relus. Avertissements LF vers CRLF. Seuls Header, PLAN, QA et les nouvelles preuves diffèrent du début de 04.2. |
+| RUN-01 | Réussi | `pnpm test`, sortie 0, Vitest 6,63 s. 11/11 fichiers, 74/74 tests, aucun ignoré. Stderr des cas négatifs attendus. Le test local du retriever est absent de la copie. |
+| RUN-02 | Réussi | `pnpm exec tsc --noEmit --incremental false`, sorties 0 avant et après build (21,02 s et 24,79 s), aucun diagnostic. |
+| RUN-03 | Réussi | `pnpm build`, sortie 0 en 27,44 s, 4/4 pages. Routes statiques `/`, `/_not-found`, dynamique `/api/chat`. Typage sauté par Next (T01). |
+| RUN-04 | Bloqué | T02. Exécutable ESLint absent du PATH et des binaires locaux, aucune dépendance directe ou configuration dédiée. `pnpm lint` non lancé. |
+| RUN-05 | Réussi | Aucun incident inattendu de console, hydratation, ressource ou réseau sur le passage final, y compris navigation, changement de thème, chat et zoom. |
+| RESP-01 | Échoué | A03 et A04 préexistantes. Toutes les sections parcourues. Aucun excès du Header ou du Hero dans la matrice ni sur 22 largeurs de 319 à 1280 px. |
+| VIS-01 | Réussi | Les 32 vues comparables ont les mêmes SHA-256 que working-01. Revue visuelle des deux thèmes, y compris pages entières et états ciblés. |
+| A11Y-01 | Échoué | Navigation L01 au clavier réussie. A09 et A10 persistent. Champ et croix tabulables chat fermé, focus sortant vers le footer, cible `portfolio-assistant` absente. |
+| A11Y-02 | Échoué | Paires L01 inchangées. A06 et A08 persistent. Certification à 2,68 en clair, accueil clair et croix à environ 1 dans les cas défaillants. |
+| A11Y-03 | Échoué | H1 net avec et sans JavaScript, défilement de `smooth` à `auto` en réduction. Transitions du lanceur et du calque toujours à 150 ms. |
+| A11Y-04 | Échoué | Zoom réel réussi pour la lecture, la navigation, Contact, le téléchargement local et la saisie. Croix 28 × 28, champ haut de 36 et envoi 36 × 36 sous la cible de confort. |
+| UI-01 | Réussi | Segoe UI Bold pour signature et nom, Semibold pour le métier. À 390, mesures sRGB identiques à L01. Signature 13,67 / 16,50, focus et Work 5,16 / 8,80, bouton projets 5,49 / 8,80, minimum du schéma 4,73 / 7,07. |
+| UI-02 | Réussi | 16/16 premiers écrans avec h1 unique, nom, métier, portrait et CTA projets visibles. Textes et métadonnées E02 inchangés. |
+| UI-03 · working-02 | Réussi | 14/14 activations et deux témoins réussis. Six ancres, deux actions du Hero, clavier, redimensionnement, fermeture du menu et historique vérifiés. |
+| UI-04 | Réussi | Arbre accessible en anglais, main, navigation Main, 1 h1, 6 h2, 22 h3, 2 h4. Question, sources facultatives et réponse progressive lisibles sans dessin. Profils et contact conservés sans visite externe. Aucun nouvel accès au CV ou au chat. |
+
+**Navigation.** À 320 clair, 390 sombre et 1440 clair, chaque ancre a été
+testée au clic, au clavier et en accès direct. La cible se place à 1 px près
+sous le Header de 60 ou 72 px. Le h2 Projects commence à y=156,03, 156,16 et
+132,25. Tab après Entrée sur les liens du Hero poursuit dans la section
+choisie. Menu nommé, `aria-expanded` synchronisé, `main-links` unique,
+liens repliés sautés, Espace et Entrée ouvrent, Échap restitue le focus.
+À 390, bouton et liens hauts de 44 px, actions de 48 px.
+
+À 390 et 1440, après un retour depuis les projets, Précédent restaure
+`/#projects` à y=6 500 et 3 436, Suivant retrouve `/` à y=0. Même résultat
+avec `/?qa=1#projects` comme point de départ. Une seconde activation à la
+racine n’ajoute aucune entrée. À 390, `/?qa=1` et `/?qa=1#contact` reviennent
+également à `/`, y=0. Un seul document et un seul GET dans chaque parcours.
+
+### Preuves working-02
+
+Chromium en-US, même stabilisation que working-01, DPR 1 et zoom 100 %
+sauf indication contraire. Thème système et couleurs calculées vérifiés.
+Les premières vues gardent le portrait près du nom et le schéma en seconde
+colonne au large. À 320, le lien projets finit à y=434,41 avant le lanceur
+à y=484. Le schéma empilé et la rupture de fond vers Skills en sombre
+restent soumis à la revue de L01.
+
+| Vue | Captures |
+| --- | --- |
+| 320 × 568 | [Clair](captures/L01/working-02/320x568-light-hero.png) · [Sombre](captures/L01/working-02/320x568-dark-hero.png) |
+| 360 × 740 | [Clair](captures/L01/working-02/360x740-light-hero.png) · [Sombre](captures/L01/working-02/360x740-dark-hero.png) |
+| 360 × 800 | [Clair](captures/L01/working-02/360x800-light-hero.png) · [Sombre](captures/L01/working-02/360x800-dark-hero.png) |
+| 390 × 844 | [Clair](captures/L01/working-02/390x844-light-hero.png) · [Sombre](captures/L01/working-02/390x844-dark-hero.png) |
+| 768 × 1024 | [Clair](captures/L01/working-02/768x1024-light-hero.png) · [Sombre](captures/L01/working-02/768x1024-dark-hero.png) |
+| 1024 × 768 | [Clair](captures/L01/working-02/1024x768-light-hero.png) · [Sombre](captures/L01/working-02/1024x768-dark-hero.png) |
+| 1440 × 900 | [Clair](captures/L01/working-02/1440x900-light-hero.png) · [Sombre](captures/L01/working-02/1440x900-dark-hero.png) |
+| 1920 × 1080 | [Clair](captures/L01/working-02/1920x1080-light-hero.png) · [Sombre](captures/L01/working-02/1920x1080-dark-hero.png) |
+| Pages entières à 390 | [Clair](captures/L01/working-02/390x844-light-full.png) · [Sombre](captures/L01/working-02/390x844-dark-full.png) |
+| Pages entières à 1440 | [Clair](captures/L01/working-02/1440x900-light-full.png) · [Sombre](captures/L01/working-02/1440x900-dark-full.png) |
+| Schéma à 390 | [Clair](captures/L01/working-02/390x844-light-diagram.png) · [Sombre](captures/L01/working-02/390x844-dark-diagram.png) |
+| Menu à 390 | [Clair](captures/L01/working-02/390x844-light-menu.png) · [Sombre](captures/L01/working-02/390x844-dark-menu.png) |
+| Focus de navigation | [390](captures/L01/working-02/390x844-dark-focus-nav.png) · [1440](captures/L01/working-02/1440x900-light-focus-nav.png) |
+| Ancre Projects | [390](captures/L01/working-02/390x844-dark-projects-anchor.png) · [1440](captures/L01/working-02/1440x900-light-projects-anchor.png) |
+| Chat à 390 | [Clair](captures/L01/working-02/390x844-light-chat.png) · [Sombre](captures/L01/working-02/390x844-dark-chat.png) |
+| Contact à 320 | [Clair](captures/L01/working-02/320x568-light-contact.png) · [Sombre](captures/L01/working-02/320x568-dark-contact.png) |
+| Zoom 200 % | [Clair](captures/L01/working-02/709x401-light-zoom200-hero.png) · [Sombre](captures/L01/working-02/709x401-dark-zoom200-hero.png) |
+
+**Contact et recouvrements.** Dans les deux thèmes à 320, le courriel finit
+à x=358,27 pour un lien finissant à 304. Document à 358 / 320 comme en P03.
+À 360, la marge est consommée sans excès du document. Le lanceur recouvre
+une partie du texte LinkedIn à l’ancre Contact à 320. Le balayage des
+fragments par pas de 40 px ne relève aucun texte couvert au sommet des
+16 configurations. Le risque subsiste en défilant, notamment au footer
+à 390. A03 et A04 restent hors du correctif.
+
+**Zoom et limites.** `chrome.tabs.setZoom` et `getZoom` à 2, dimensions
+confirmées par CDP. 1418 × 802 deviennent 709 × 401 CSS, DPR 2, largeur du
+document 709. Les actions restent accessibles par défilement. Contact à
+y=119,75 pour le h2, PDF téléchargé identique par SHA-256 au fichier public
+de la copie, saisie fictive et fermeture du chat par Échap dans les deux
+thèmes. Aucun appareil physique, lecteur d’écran, autre moteur, envoi de
+message ou contrôle de persistance serveur. Les résultats concernent
+l’interface locale et ne valent pas certification d’accessibilité.
+
+Les 39 PNG de working-02 totalisent 4 619 010 octets. Dimensions, intégrité et
+empreintes distinctes vérifiées. Les 34 PNG P03, les 32 PNG working-01,
+`next-env.d.ts` et `tsconfig.tsbuildinfo` du dépôt sont intacts. Aucun
+versionnement, déploiement ou changement de DESIGN.
+
+## Validation de L01
+
+**16 décembre 2026 · Revue 04.3 et clôture 04.4.** Après l’avis indépendant
+« APPROVED WITH NON-BLOCKING OBSERVATIONS », Noureddine a validé explicitement
+[working-02](#l011). Cette décision couvre L01 et sa correction L01.1.
+L01-R01 est considéré comme corrigé sur le client hydraté testé en 04.2.
+Les échecs historiques, les limites du protocole et le blocage T02 subsistent.
+
+La revue 04.3 a confronté le diff, le code installé de Next.js 16.2.6 et les
+preuves. Les 105 PNG se décodent, les 34 de P03 concordent avec Git et les
+32 vues communes de L01 ont des SHA-256 identiques. Les 14 rapports de contraste
+recalculés sur les couleurs déclarées concordent avec le tableau de L01.
+Les parcours et compteurs réseau restent ceux de 04.2. La revue statique
+n’a pas rejoué les tests, le build ou le navigateur.
+
+| Observation non bloquante | Portée et contrôle à reprendre |
+| --- | --- |
+| OBS-01 | Vérifier la normalisation de `/#` et `/?` par la signature, notamment après Location. Un séparateur vide peut échapper au contrôle de `hash` et `search`. |
+| OBS-02 | Rejouer `/?qa=1` → ancre interne Projects → signature → Précédent → Suivant. Vérifier URL, paramètres perçus par le routeur, défilement, brouillon et compteurs. Aucune désynchronisation établie. |
+| OBS-03 | Pour T03, étudier un scénario frontend reproductible avec interception avant navigation. Les PNG seuls ne démontrent ni la continuité du document ni le nombre de GET. |
+
+**GIT-01 · Préparation du versionnement.** Branche locale et distante à
+`788d7efaee41cf6d36c385c4f6b6419324efa5f1` avant versionnement. Les cinq
+préfixes SHA-256 de working-02 ont été contrôlés à nouveau en 04.4.
+Le passage de clôture ajoute les décisions documentaires sans retoucher
+le code testé ou les captures. Les résultats RUN et UI de 04.2 restent
+attachés à cette version applicative.

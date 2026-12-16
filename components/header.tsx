@@ -1,71 +1,87 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Link from 'next/link'
 import { Menu, X } from 'lucide-react'
 
+const navigation = [
+  { href: '#projects', label: 'Work' },
+  { href: '#about', label: 'About' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#skills', label: 'Expertise' },
+  { href: '#certifications', label: 'Certifications' },
+  { href: '#contact', label: 'Contact' },
+]
+
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
-
-  const navItems = [
-    { href: '#about', label: 'About' },
-    { href: '#skills', label: 'Skills' },
-    { href: '#experience', label: 'Experience' },
-    { href: '#projects', label: 'Projects' },
-    { href: '#certifications', label: 'Certifications' },
-    { href: '#contact', label: 'Contact' },
-  ]
+  const toggle = useRef<HTMLButtonElement>(null)
 
   return (
-    <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-      <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-        <div className="flex items-center justify-between">
-          <Link href="/" className="font-bold text-2xl text-primary">
-            <span style={{fontFamily: "monospace"}}>nelfatimi.dev</span>
-          </Link>
+    <header className="portfolio-intro sticky top-0 z-50 bg-background text-foreground shadow-[0_1px_var(--border)]">
+      <nav
+        aria-label="Main"
+        className="mx-auto flex min-h-(--header-height) max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setIsOpen(false)
+        }}
+        onKeyDown={(event) => {
+          if (isOpen && event.key === 'Escape') {
+            setIsOpen(false)
+            toggle.current?.focus()
+          }
+        }}
+      >
+        <Link
+          href="/"
+          prefetch={false}
+          className="inline-flex min-h-11 items-center text-xl font-bold tracking-tight"
+          onNavigate={(event) => {
+            setIsOpen(false)
+            if (window.location.pathname !== '/') return
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            {navItems.map((item) => (
+            // A same-page navigation can keep the initial hash or scroll position.
+            event.preventDefault()
+            if (window.location.search || window.location.hash) {
+              window.history.pushState(null, '', '/')
+            }
+            window.scrollTo(0, 0)
+          }}
+        >
+          nelfatimi.dev
+        </Link>
+        <button
+          ref={toggle}
+          type="button"
+          aria-label={isOpen ? 'Close navigation' : 'Open navigation'}
+          aria-expanded={isOpen}
+          aria-controls="main-links"
+          onClick={() => setIsOpen(!isOpen)}
+          className="grid size-11 place-items-center rounded-lg hover:bg-secondary md:hidden"
+        >
+          {isOpen ? <X aria-hidden /> : <Menu aria-hidden />}
+        </button>
+        <ul
+          id="main-links"
+          className={`${isOpen ? 'flex' : 'hidden'}
+            absolute inset-x-0 top-full max-h-[calc(100dvh-var(--header-height))] flex-col overflow-y-auto
+            border-b border-border bg-background px-4 py-3 shadow-lg sm:px-6
+            md:static md:flex md:max-h-none md:flex-row md:gap-5 md:overflow-visible
+            md:border-0 md:p-0 md:shadow-none lg:gap-8`}
+        >
+          {navigation.map(({ href, label }) => (
+            <li key={href}>
               <a
-                key={item.href}
-                href={item.href}
-                className="text-sm font-medium text-foreground/70 hover:text-primary transition-colors"
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden p-2 hover:bg-secondary rounded-lg transition-colors"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
-          >
-            {isOpen ? (
-              <X className="w-5 h-5" />
-            ) : (
-              <Menu className="w-5 h-5" />
-            )}
-          </button>
-        </div>
-
-        {/* Mobile Navigation */}
-        {isOpen && (
-          <div className="md:hidden mt-4 pt-4 border-t border-border space-y-3">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="block py-2 text-sm font-medium text-foreground/70 hover:text-primary transition-colors"
+                href={href}
+                className={`flex min-h-11 min-w-11 items-center underline-offset-4 hover:underline md:text-[0.9375rem]
+                  ${href === '#projects' ? 'font-bold text-primary' : 'font-medium'}`}
                 onClick={() => setIsOpen(false)}
               >
-                {item.label}
+                {label}
               </a>
-            ))}
-          </div>
-        )}
+            </li>
+          ))}
+        </ul>
       </nav>
     </header>
   )

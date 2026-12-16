@@ -1,10 +1,10 @@
 # Plan de refonte et suivi des décisions
 
-**Point de reprise au 16 décembre 2026** — **P03 validée et clôturée.**
-La [référence locale sur `d613cd3`](QA.md#p03), ses 34 captures et ses limites
-ont reçu la validation humaine en Conversation 03.1. Les défauts préexistants
-restent ouverts. Le prochain lot est L01, sous réserve de l’arbitrage E02
-et de son ouverture explicite dans une nouvelle conversation.
+**Point de reprise au 16 décembre 2026** — **L01.1 validé sur working-02.**
+Après la revue indépendante 04.3, Noureddine a validé [working-02](QA.md#l011)
+et autorisé le versionnement, le push sur `feat/portfolio-redesign`, le contrôle
+de la Preview et l’ouverture de la Conversation 05 — L-IA. Les décisions de
+[DESIGN](DESIGN.md) portent sur le Header et le Hero. Aucune fusion sur `main`.
 
 [AGENTS](../../AGENTS.md) définit le cycle de travail. [BRIEF](BRIEF.md) cadre
 le produit, [DESIGN](DESIGN.md) l’interface et [QA](QA.md) les preuves.
@@ -51,7 +51,7 @@ Chaque lot fournit aussi un relevé QA et une mise à jour du présent plan.
 
 | ID | Dépendances | État | Critères propres dans [QA](QA.md) |
 | --- | --- | --- | --- |
-| L01 | P03 validée, arbitrage E02 sur les textes modifiés et ouverture explicite | Prochain lot, non commencé | UI-01, UI-02, UI-03, UI-04 |
+| L01 | P03 et E02 validées | Working-02 validé le 16 décembre 2026 après 04.3 | [UI-01 à UI-04 et L01-R01](QA.md#l011) |
 | L-IA | L01 pour les tokens, référence chat de P03 | À faire en priorité après L01 | CHAT-01, CHAT-02, CHAT-03, CHAT-04, CHAT-05, CHAT-06 |
 | L02 | L01 et E03, E04 pour les cas présentés | À faire | WORK-01, WORK-02 |
 | L03 | L02 pour l’ordre, E01 et E05 pour les faits | À faire | EXP-01 |
@@ -69,6 +69,38 @@ vérification Preview. Un blocage de L-IA interdit la promotion depuis le hero.
 L02 à L05 peuvent avancer selon leurs propres dépendances.
 
 ### L01 — Fondations, Header et Hero
+
+**E02 · Validé le 16 décembre 2026, Conversation 04, pour L01.**
+
+| Élément | Texte et destination retenus |
+| --- | --- |
+| h1 unique | Noureddine El Fatimi |
+| Intitulé | Software Engineer — Full-stack & Applied AI |
+| Résumé | I build business applications, interactive dashboards and AI assistants that help people work with complex data and make better decisions. |
+| Action principale | View selected work → `#projects` |
+| Action secondaire | Get in touch → `#contact` |
+
+Conserver le portrait existant et les liens GitHub, LinkedIn et courriel.
+Harmoniser titre et description des métadonnées. Contact et Footer attendent
+L05. La disponibilité et la recherche éventuelle d'un poste restent à confirmer
+séparément. E01 reste ouvert, nouveaux accès au CV reportés à L05.
+
+**L01.1 · Signature du Header.** La revue 04.1 a identifié un risque de
+rechargement. La comparaison en 04.2 confirme la perte du brouillon sur
+working-01. Le retour vers `/` conserve désormais le document, ferme le menu
+et remet la page en haut. Aucun changement du chat ni de la bascule responsive.
+Voir [le diagnostic comparatif et les limites](QA.md#l011).
+
+**Validation humaine du 16 décembre 2026.** [Rendus working-02](captures/L01/working-02/) et
+[rendus initiaux conservés](captures/L01/working-01/) sur la base
+`788d7ef`, sans commit applicatif. La composition avec portrait proche du nom
+réserve la deuxième colonne au fonctionnement de l’assistant. Sur téléphone,
+les profils précèdent le schéma. Le cadrage, le rythme, le pétrole dans les
+deux thèmes, la police système et les branches facultatives sont retenus.
+Le fond change encore à Skills et le lanceur conserve sa couleur antérieure.
+Garder A03 pour L05 et A04, A08 à A10 pour L-IA, ainsi que A06 dans les
+composants concernés. Tenir compte en L02 de la place prise par le schéma
+empilé, surtout sur tablette. Voir [mesures et limites](QA.md#l01).
 
 - **Livrer** une hiérarchie de tokens commune, les deux thèmes, le header compact
   et un hero qui identifie immédiatement l’auteur. Premier accès vers les projets.
@@ -94,10 +126,10 @@ L02 à L05 peuvent avancer selon leurs propres dépendances.
    la validation humaine des choix graphiques. Si une correction est demandée,
    vérifier et présenter à nouveau les rendus concernés.
 
-Attendre la validation humaine du rendu de L01 avant de généraliser les nouveaux
-traitements graphiques aux autres sections. Après validation, mettre à jour
-`DESIGN.md` en distinguant les choix définitivement retenus des propositions
-antérieures. Poursuivre en priorité avec L-IA.
+La référence retenue figure dans [DESIGN](DESIGN.md). Revoir ses effets sur
+chaque section lors de son lot. Conserver les trois observations non bloquantes
+de 04.3 dans le suivi de [QA](QA.md#validation-de-l01). Reprendre OBS-01 avec
+Location en L05, OBS-02 au prochain contrôle de navigation et OBS-03 avec T03.
 
 ### L-IA — Interface et accessibilité du chat
 
@@ -213,7 +245,7 @@ de P02. Les contrôles locaux de P03 ne préjugent pas du résultat de la CI.
 | ID | Décision ouverte | Lot concerné |
 | --- | --- | --- |
 | E01 | Choisir la source professionnelle, confirmer le PDF public et traiter séparément tout besoin de synchronisation avec l’index. | L01, L03, L05 |
-| E02 | Harmoniser le métier entre hero, métadonnées, Contact et Footer. Valider texte anglais, portrait, disponibilité et opportunités. | L01, L05 |
+| E02 | Validé pour le Hero et les métadonnées en Conversation 04. Harmonisation de Contact et Footer et arbitrage des mentions d’opportunités ou de disponibilité encore ouverts. | L01, L05 |
 | E03 | Justifier l’ordre et la visibilité des projets. Comparer le portfolio comme preuve directement accessible et ReKrute comme exemple complémentaire après le hero. | L02 |
 | E04 | Confirmer rôle, état, droits, liens, visuels et démos de chaque projet, notamment dbt planifié pour ReKrute. | L02 |
 | E05 | Confirmer périodes, mention « Current Position » chez VTC France, travaux livrés ou en cours, confidentialité et liens professionnels. | L03 |
@@ -234,3 +266,6 @@ vérification du déploiement.
 | 2026-12-16 | P02 | Contrôle local final des cinq documents et des quatre ajustements de la révision 02.1 | Validation humaine définitive de P02 et de la révision 02.1 dans la Conversation 02 « Final Validation, Commit & Push ». Commit et push documentaires autorisés sur `feat/portfolio-redesign`. P03 non commencée. |
 | 2026-12-16 | P03 | [Référence technique, visuelle et fonctionnelle](QA.md#p03) sur `d613cd3`. Chat simulé, production non visitée. | Revue humaine du périmètre et des preuves, puis autorisation distincte avant versionnement ou push. L01 non commencé. |
 | 2026-12-16 | P03 · clôture | Conversation 03.1 « Baseline Validation, Commit & Push ». Revue humaine du rapport, de PLAN, de QA et des 34 captures. Correction documentaire REF-02 pour A02. | Référence locale et limites validées. Commit et push des deux documents et des 34 PNG autorisés sur `feat/portfolio-redesign`. Prochaine décision E02 avant ouverture explicite de L01. |
+| 2026-12-16 | L01 | Conversation 04. [Vérifications et preuves locales](QA.md#l01). Modifications de `app/globals.css`, `app/layout.tsx`, `components/header.tsx` et `components/hero.tsx`. Ajout de `components/assistant-diagram.tsx`. | E02 validée pour L01. Revue graphique attendue, T02 bloqué. Ordre de page, primitives et chat inchangés. |
+| 2026-12-16 | L01.1 | Conversation 04.2 après revue 04.1. [L01-R01 et non-régression](QA.md#l011). Seule la signature dans `components/header.tsx` change côté application. | Validation humaine de working-02 et des choix visuels attendue. T02 reste bloqué. Aucun lot suivant ouvert. |
+| 2026-12-16 | L01 · validation | Revue indépendante 04.3 puis validation explicite de working-02 par Noureddine. Clôture 04.4, [référence graphique](DESIGN.md) et [contrôles](QA.md#validation-de-l01). | Versionnement et push de L01 autorisés sur la branche de refonte. Contrôler la Preview puis ouvrir L-IA. |

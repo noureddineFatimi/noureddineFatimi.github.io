@@ -47,6 +47,7 @@
 
 :root {
   color-scheme: light;
+  --header-height: 3.75rem;
   --background: oklch(0.98 0.002 0);
   --foreground: oklch(0.15 0.01 0);
   --card: oklch(1 0 0);
@@ -159,10 +160,35 @@
   }
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height);
   }
   body {
     @apply bg-background text-foreground;
   }
+}
+
+@media (width >= 48rem) {
+  :root {
+    --header-height: 4.5rem;
+  }
+}
+
+/* Keep the new palette local until the rest of the page has been reviewed. */
+.portfolio-intro {
+  --background: light-dark(#f6f8fa, #101a24);
+  --foreground: light-dark(#172b3a, #f6f8fa);
+  --muted-foreground: light-dark(#536777, #b0bfca);
+  --primary: light-dark(#08766d, #65c8ba);
+  --primary-foreground: light-dark(#fff, #101a24);
+  --secondary: light-dark(#e6f0f1, #192e38);
+  --border: light-dark(#d6e1e5, #2c424e);
+  --ring: var(--primary);
+  overflow-wrap: anywhere;
+}
+
+.portfolio-intro :focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {

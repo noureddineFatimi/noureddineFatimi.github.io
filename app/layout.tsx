@@ -3,8 +3,8 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Noureddine El Fatimi | Software Engineer & AI Specialist',
-  description: 'Portfolio of Noureddine El Fatimi - Software Engineer specializing in AI agents, Spring Boot, React, and cloud architecture. Based in Casablanca, Morocco.',
+  title: 'Noureddine El Fatimi | Software Engineer — Full-stack & Applied AI',
+  description: 'I build business applications, interactive dashboards and AI assistants that help people work with complex data and make better decisions.',
   generator: 'v0.app',
   icons: {
     icon: [

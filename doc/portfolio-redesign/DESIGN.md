@@ -8,9 +8,44 @@ des applications réelles, des choix techniques expliqués. Sobriété, précisi
 qualité de finition, mobile conçu spécifiquement, deux thèmes et accessibilité.
 Les projets suivent immédiatement le hero. Le chat reste transversal.
 
-**Proposé** — Les wireframes, formulations, mesures, polices, couleurs et traitements
-ci-dessous sont des pistes pour la revue visuelle de L01 et des lots concernés.
-Aucune maquette ni police ajoutée en P02. Les contrastes restent à mesurer.
+## Référence validée de L01
+
+Le 16 décembre 2026, après la revue indépendante 04.3, Noureddine a validé
+[working-02](captures/L01/working-02/). Cette décision couvre le Header et le
+Hero dans les deux thèmes. Les [textes E02](PLAN.md#l01--fondations-header-et-hero)
+et les [preuves locales](QA.md#l011) font référence pour ce périmètre.
+
+- **Identité.** Garder le portrait circulaire près du nom, le h1 net dès le
+  rendu initial, le métier et le résumé. Conserver la police système sans
+  téléchargement. Segoe UI est le rendu observé sous Windows.
+- **Composition.** Conteneur centré de 1 152 px maximum. Dès 1 024 px, répartir
+  l’identité et le schéma sur sept et cinq colonnes. En dessous, placer le
+  schéma après les profils. À 320 × 568, garder « View selected work » visible
+  dès le premier écran, suivi de « Get in touch » et des profils.
+- **Navigation.** Signature vers `/`, puis Work, About, Experience, Expertise,
+  Certifications et Contact. Garder le menu compact sous 768 px, le focus
+  visible et le décalage des ancres adapté au Header. La signature ramène en
+  haut en préservant le brouillon sur l’accueil hydraté.
+- **Assistant.** Garder le schéma statique « Personal AI Portfolio », le chemin
+  direct et les branches facultatives CV et GitHub, avec explication textuelle
+  de la réponse progressive. Aucun nouvel accès au chat ou au PDF dans L01.
+
+Palette retenue dans `.portfolio-intro` pour le Header et le Hero.
+
+| Rôle | Clair | Sombre |
+| --- | --- | --- |
+| Toile | `#F6F8FA` | `#101A24` |
+| Encre | `#172B3A` | `#F6F8FA` |
+| Texte secondaire | `#536777` | `#B0BFCA` |
+| Action et focus | `#08766D` | `#65C8BA` |
+| Texte sur action | `#FFFFFF` | `#101A24` |
+| Surface du schéma | `#E6F0F1` | `#192E38` |
+| Filets | `#D6E1E5` | `#2C424E` |
+
+Les deux passes ci-dessous conservent les propositions de P02. Pour L01,
+la référence ci-dessus prévaut sur les exemples de textes, polices, tailles,
+couleurs et accès CV. La généralisation aux autres sections et la conception
+du chat restent à vérifier dans leurs lots respectifs.
 
 ## Première passe du skill frontend-design
 

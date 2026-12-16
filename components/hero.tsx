@@ -1,102 +1,43 @@
-import { ArrowRight, GitBranch, LinkIcon, Mail } from 'lucide-react'
-import BlurText from "@/components/ui/blurMotion";
+import { AssistantDiagram } from '@/components/assistant-diagram'
 
 export function Hero() {
   return (
-
-    <section id="about" className="relative py-24 sm:py-15 overflow-hidden">
-      
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          {/* Left Content */}
-          
-          <div className="space-y-8">
-            <div className="space-y-4">
-              <div className="inline-block  ">
-                <p className="text-2xl font-medium text-accent " >Hi, I'm
-                </p>
-              </div>
-                <BlurText
-                  text="Noureddine El Fatimi"
-                  delay={200}
-                  animateBy="words"
-                  direction="top"
-                  className="text-5xl sm:text-6xl font-bold text-foreground text-balance"
-                />
-              <p className="text-xl text-foreground/70">
-                Software Engineer & AI Specialist
-              </p>
-            </div>
-
-            <p className="text-lg text-foreground/60 leading-relaxed max-w-xl">
-              Passionate about building intelligent applications and modern cloud architectures. I specialize in designing robust solutions using Spring Boot, React, and generative AI technologies to create AI agents that interact seamlessly with business systems.
-            </p>
-
-            <div className="flex flex-wrap gap-4">
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg font-medium hover:opacity-90 transition-opacity"
-              >
-                Get in Touch
-                <ArrowRight className="w-4 h-4" />
-              </a>
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-2 px-6 py-3 border border-border text-foreground rounded-lg font-medium hover:bg-secondary transition-colors"
-              >
-                View My Work
-              </a>
-            </div>
-
-            {/* Social Links */}
-            <div className="flex items-center gap-6 pt-4">
-              <a
-                href="https://github.com/noureddineFatimi"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-foreground/60 hover:text-primary transition-colors"
-                aria-label="GitHub"
-              >
-                <GitBranch className="w-6 h-6" />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/noureddine-el-fatimi/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-foreground/60 hover:text-primary transition-colors"
-                aria-label="LinkedIn"
-              >
-                <LinkIcon className="w-6 h-6" />
-              </a>
-              <a
-                href="mailto:noureddineelfatimi03@gmail.com"
-                className="text-foreground/60 hover:text-primary transition-colors"
-                aria-label="Email"
-              >
-                <Mail className="w-6 h-6" />
-              </a>
-            </div>
+    <section id="about" aria-labelledby="name" className="portfolio-intro bg-background text-foreground">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-8 sm:gap-12 sm:px-6 sm:py-14 lg:grid-cols-[7fr_5fr] lg:px-8 lg:py-24">
+        <div className="min-w-0">
+          <div className="flex items-center gap-3 sm:gap-6">
+            <img
+              src="/photo.jpg"
+              alt=""
+              width="112"
+              height="112"
+              className="size-[clamp(3.75rem,20vw,5rem)] shrink-0 rounded-full object-cover sm:size-24 xl:size-28"
+            />
+            <h1 id="name" className="min-w-0 text-[clamp(2.25rem,11.4vw,3rem)] leading-[1.02] font-bold tracking-[-0.05em] sm:text-[3.5rem] lg:text-[4rem] xl:text-[4.5rem]">
+              Noureddine <span className="inline-block max-w-full">El Fatimi</span>
+            </h1>
           </div>
-
-          {/* Right Visual */}
-<div className="relative hidden lg:flex items-center justify-center">
-  {/* Halo lumineux derrière */}
-  <div className="absolute w-80 h-80 bg-gradient-to-br from-primary/30 to-accent/30 rounded-full blur-3xl"></div>
-
-  {/* Cadre */}
-  <div className="relative p-2 rounded-full bg-gradient-to-br from-primary to-accent shadow-2xl">
-    <div className="rounded-full overflow-hidden border-4 border-background">
-      <img
-        src="photo.jpg"
-        alt="Noureddine El Fatimi"
-        className="w-72 h-72 object-cover"
-      />
-    </div>
-  </div>
-</div>
-          
+          <p className="mt-5 text-lg font-semibold text-primary sm:text-xl lg:mt-7 xl:text-2xl">
+            Software Engineer — <span className="inline-block max-w-full">Full-stack &amp; Applied AI</span>
+          </p>
+          <p className="mt-4 max-w-[49ch] text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg lg:mt-5">
+            I build business applications, interactive dashboards and AI assistants that help people work with complex data and make better decisions.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.9375rem] font-semibold sm:gap-x-8 sm:text-base lg:mt-8">
+            <a href="#projects" className="inline-flex min-h-12 items-center rounded-lg bg-primary px-4 py-2 text-primary-foreground hover:underline hover:underline-offset-4 sm:px-6">
+              View selected work
+            </a>
+            <a href="#contact" className="inline-flex min-h-12 items-center underline decoration-primary underline-offset-[0.35em] hover:decoration-2">
+              Get in touch
+            </a>
+          </div>
+          <div className="mt-3 flex flex-wrap gap-x-6 text-sm font-medium text-muted-foreground sm:mt-5 sm:text-[0.9375rem] *:inline-flex *:min-h-11 *:min-w-11 *:items-center *:underline-offset-4 [&_a:hover]:underline">
+            <a href="https://github.com/noureddineFatimi" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/noureddine-el-fatimi/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="mailto:noureddineelfatimi03@gmail.com">Email</a>
+          </div>
         </div>
+        <AssistantDiagram />
       </div>
     </section>
   )

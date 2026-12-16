@@ -1,9 +1,10 @@
 # Plan de refonte et suivi des décisions
 
-**Point de reprise au 16 décembre 2026** — P02 et sa révision 02.1 ont reçu
-la validation humaine définitive. La prochaine phase, P03, n’a pas commencé.
-Elle sera ouverte dans une conversation distincte pour établir la référence
-technique et visuelle avant toute implémentation.
+**Point de reprise au 16 décembre 2026** — **P03 validée et clôturée.**
+La [référence locale sur `d613cd3`](QA.md#p03), ses 34 captures et ses limites
+ont reçu la validation humaine en Conversation 03.1. Les défauts préexistants
+restent ouverts. Le prochain lot est L01, sous réserve de l’arbitrage E02
+et de son ouverture explicite dans une nouvelle conversation.
 
 [AGENTS](../../AGENTS.md) définit le cycle de travail. [BRIEF](BRIEF.md) cadre
 le produit, [DESIGN](DESIGN.md) l’interface et [QA](QA.md) les preuves.
@@ -17,11 +18,30 @@ permet d’inscrire « Validé » avec date, périmètre et référence de la d�
 | P00 · Préparation rapportée | Préparer branche, Preview et skill. Repères communiqués dans BRIEF. | Dépôt initial, `.agents/skills/frontend-design/` et `skills-lock.json`. Aucune refonte. | Branche et skill présents localement. Correspondance distante à confirmer par REF-01. |
 | P01 · Audit terminé selon le rapport, A+ validée | Explorer structure, rendu en production et directions. Constats repris dans QA. | P00, README, `app/` et `components/` en lecture. Aucune correction. | Orientation A+ actée. Mesures historiques à reproduire via REF-02. |
 | P02 · Validée le 16 décembre 2026, révision 02.1 incluse | Produire les cinq documents et relier décisions, lots et critères. | P01, `AGENTS.md` et quatre Markdown sous `doc/portfolio-redesign/`. Versionnement limité à ces documents. Aucun code, test applicatif, appel au chat ou capture. | DOC-01 et DOC-02 réussis. Validation humaine définitive reçue. |
-| P03 · Prochaine phase, non commencée | Figer un état technique et visuel reproductible et classer les anomalies. | À ouvrir séparément après P02. Lire `app/`, `components/`, `tests/`, configurations et workflows. Renseigner QA et PLAN, preuves autorisées à l’emplacement prévu dans QA. Aucun correctif. | REF-01, REF-02, REF-03. Résultats ou blocages motivés et périmètre comparable accepté avant chaque lot. |
+| P03 · Validée et clôturée le 16 décembre 2026 | Figer un état technique et visuel reproductible et classer les anomalies. | Après P02, archive de `d613cd3`. QA, PLAN et [34 captures locales](captures/P03/d613cd3/) uniquement. Aucun correctif. | REF-01 à REF-03 réussis sur le périmètre documenté. Limites acceptées en 03.1. Les échecs et blocages restent consignés dans QA. |
 
 Un défaut mesuré en P03 peut faire partie de la référence. Ne pas exiger que
 la refonte soit déjà réalisée pour clôturer l’inventaire. Si un contrôle utile
 est bloqué, ne pas conclure à l’absence de régression sur ce point.
+
+### Conséquences de P03 pour les lots
+
+- **L01** — A02, A05 et A06 reproduites. A07 confirmée pour le menu,
+  partielle pour les ancres. Comparer le premier écran, la netteté du nom,
+  les contrastes et la navigation à la même référence. Rejouer le chat et
+  les sections adjacentes après tout changement de tokens. Tant que E01 reste
+  ouvert, conserver le téléchargement existant et différer les nouveaux accès.
+- **L-IA** — A04 et A08 à A10 reproduites. Inclure l’alerte d’historique
+  hors de la zone visible, le dernier message long et la reprise après 429
+  dans la revue. Garder L06 fermé en attendant L-IA et E07.
+- **L02 et L04** — A01 reproduite. Comparer séparément la position des projets
+  et la hauteur des compétences. Revoir avec L03 les liens « Code » répétés
+  dans les projets et les expériences. **L05** — A03 partielle, distinguer dépassement
+  de colonne et défilement horizontal du document. Coordonner A04 avec L-IA.
+- **Portée** — Aucun blocage technique constaté pour travailler localement sur
+  L01 selon ce protocole. Les écarts préexistants restent à suivre. Pour vérifier
+  une Preview, prévoir un accès Vercel autorisé et maintenir les interceptions.
+  La simulation ne valide aucun service distant.
 
 ## Ordre proposé et suivi des lots
 
@@ -31,7 +51,7 @@ Chaque lot fournit aussi un relevé QA et une mise à jour du présent plan.
 
 | ID | Dépendances | État | Critères propres dans [QA](QA.md) |
 | --- | --- | --- | --- |
-| L01 | P03 et arbitrage E02 sur les textes modifiés | À faire | UI-01, UI-02, UI-03, UI-04 |
+| L01 | P03 validée, arbitrage E02 sur les textes modifiés et ouverture explicite | Prochain lot, non commencé | UI-01, UI-02, UI-03, UI-04 |
 | L-IA | L01 pour les tokens, référence chat de P03 | À faire en priorité après L01 | CHAT-01, CHAT-02, CHAT-03, CHAT-04, CHAT-05, CHAT-06 |
 | L02 | L01 et E03, E04 pour les cas présentés | À faire | WORK-01, WORK-02 |
 | L03 | L02 pour l’ordre, E01 et E05 pour les faits | À faire | EXP-01 |
@@ -163,8 +183,8 @@ antérieures. Poursuivre en priorité avec L-IA.
 
 ## Backlog technique distinct
 
-Tous les tickets sont ouverts. Le diagnostic statique est rattaché au commit P02.
-Une hypothèse d’échec ne vaut pas résultat de CI.
+Tous les tickets restent ouverts. Le tableau conserve le diagnostic initial
+de P02. Les contrôles locaux de P03 ne préjugent pas du résultat de la CI.
 
 | ID | Observation et prochaine décision |
 | --- | --- |
@@ -175,6 +195,18 @@ Une hypothèse d’échec ne vaut pas résultat de CI.
 | T05 | `app/chat/page.tsx` existe localement, `app/chat` est ignoré. Clarifier son usage et les différences avec un checkout propre. Ne pas le lier depuis le site. |
 | T06 | Pages (`nextjs.yml`, Node 20) et Azure (`main_nelfatimi.yml`, Node 24.x) ciblent un push sur `main` ou un lancement manuel. Pages configure Next puis attend `./out`. Aucun export statique explicite dans Next, API dynamique à préserver. Vérifier les journaux autorisés, les artefacts et le rôle de chaque hébergement face à Vercel avant décision. |
 | T07 | Le README cite un exemple d’environnement absent des fichiers suivis. Son diagramme montre les deux outils à la suite. Clarifier la préparation sans secret, la mémoire serveur, l’identifiant local et le recours conditionnel aux outils. |
+
+### Suivi P03 des tickets techniques
+
+| Ticket | Constat sur `d613cd3` et suite proposée pour L-TECH |
+| --- | --- |
+| T01 | RUN-02 réussit avant et après build. RUN-03 saute toujours le typage. Distinguer ce réglage de la configuration exigée au chargement de la route. |
+| T02 | RUN-04 bloqué. Arbitrer la mise en place de l’exécutable et de la configuration. |
+| T03 | RUN-01 réussit sur les suites suivies avec dépendances simulées. Aucun test UI suivi. Conserver l’isolation du test Pinecone local. Piste de maintenance pour L-TECH sur mandat distinct, créer des tests frontend Playwright permanents et reproductibles avec interception du chat avant navigation. |
+| T04 | `tsconfig.tsbuildinfo` intact. Ajouter `next-env.d.ts` au contrôle des artefacts suivis, son import change au build dans la copie. |
+| T05 | Aucune route `/chat` dans le build propre. CHAT-06 reste bloqué pour la variante intégrée. Clarifier le contexte de test sans publier la page ignorée. |
+| T06 | Build local avec route dynamique et sans export `out`. Succès du déploiement Vercel identifié, accès SSO requis. Journaux Pages et Azure non examinés. Aucun verdict sur ces workflows. |
+| T07 | Documenter les prérequis au build sans secrets. L’exemple d’environnement du README est absent. CHAT-03 simulé vérifie le client uniquement. Conserver la distinction entre stockage local, mémoire serveur et outils conditionnels. |
 
 ## Backlog éditorial et validations humaines
 
@@ -200,3 +232,5 @@ vérification du déploiement.
 | 2026-12-15 | P02 | Lecture statique sur `83c9748` et rédaction des cinq documents | Revue humaine attendue. Aucun accord de versionnement ou d’implémentation enregistré. |
 | 2026-12-15 | P02 | Revue humaine et révision de la règle de branche, des compositions, de la validation de L01 et des dimensions historiques | Structure, direction A+, responsabilités et méthode retenues. Validation définitive de P02 attendue. P03 reste à ouvrir. |
 | 2026-12-16 | P02 | Contrôle local final des cinq documents et des quatre ajustements de la révision 02.1 | Validation humaine définitive de P02 et de la révision 02.1 dans la Conversation 02 « Final Validation, Commit & Push ». Commit et push documentaires autorisés sur `feat/portfolio-redesign`. P03 non commencée. |
+| 2026-12-16 | P03 | [Référence technique, visuelle et fonctionnelle](QA.md#p03) sur `d613cd3`. Chat simulé, production non visitée. | Revue humaine du périmètre et des preuves, puis autorisation distincte avant versionnement ou push. L01 non commencé. |
+| 2026-12-16 | P03 · clôture | Conversation 03.1 « Baseline Validation, Commit & Push ». Revue humaine du rapport, de PLAN, de QA et des 34 captures. Correction documentaire REF-02 pour A02. | Référence locale et limites validées. Commit et push des deux documents et des 34 PNG autorisés sur `feat/portfolio-redesign`. Prochaine décision E02 avant ouverture explicite de L01. |

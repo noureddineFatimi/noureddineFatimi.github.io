@@ -940,3 +940,20 @@ préfixes SHA-256 de working-02 ont été contrôlés à nouveau en 04.4.
 Le passage de clôture ajoute les décisions documentaires sans retoucher
 le code testé ou les captures. Les résultats RUN et UI de 04.2 restent
 attachés à cette version applicative.
+
+### Preview de L01
+
+**16 décembre 2026 · Conversation 04.4.** Commit applicatif
+[`68341d1d17cd56233d3104257c5aab6da2fceef6`](https://github.com/noureddineFatimi/noureddineFatimi.github.io/commit/68341d1d17cd56233d3104257c5aab6da2fceef6)
+sur `feat/portfolio-redesign`. Le suivi documentaire de clôture vient après ce SHA.
+
+| Contrôle | Statut | Preuve et portée |
+| --- | --- | --- |
+| GIT-01 | Réussi | 79 fichiers, soit cinq sources, trois documents et 71 PNG. Sources et PNG identiques octet par octet à l’index avant commit. Les deux `diff --check` réussissent, avertissements LF vers CRLF. Après push, `git ls-remote` confirme le SHA complet, arbre et index propres. |
+| REF-01 · déploiement | Réussi | [Déploiement GitHub 8607103285](https://api.github.com/repos/noureddineFatimi/noureddineFatimi.github.io/deployments/8607103285) associé au SHA ci-dessus, environnement Preview. [Statut](https://api.github.com/repos/noureddineFatimi/noureddineFatimi.github.io/deployments/8607103285/statuses) `success` à 17 h 03 min 17 s UTC. |
+| REF-01 · rendu | Bloqué | GET anonyme de la [Preview Vercel](https://noureddine-fatimi-github-d61b7cafq.vercel.app/) sans JavaScript. HTTP 302 vers `vercel.com/sso-api`, redirection non suivie. Aucun appel au chat. |
+
+La validation humaine porte sur working-02 en local. Console, rendu, navigation
+et chat sur cette Preview restent à vérifier avec accès autorisé et interception
+avant navigation. Aucun service réel du chat ni environnement de production
+n’a été testé. Les contrôles CHAT-01 à CHAT-06 de L-IA restent à exécuter.

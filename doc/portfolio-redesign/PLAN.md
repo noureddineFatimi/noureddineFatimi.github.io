@@ -1,10 +1,11 @@
 # Plan de refonte et suivi des décisions
 
-**Point de reprise au 16 décembre 2026** — **L01.1 validé sur working-02.**
-Après la revue indépendante 04.3, Noureddine a validé [working-02](QA.md#l011)
-et autorisé le versionnement, le push sur `feat/portfolio-redesign`, le contrôle
-de la Preview et l’ouverture de la Conversation 05 — L-IA. Les décisions de
-[DESIGN](DESIGN.md) portent sur le Header et le Hero. Aucune fusion sur `main`.
+**Point de reprise au 16 décembre 2026** — **L01 clôturé, Conversation 05 — L-IA ouverte.**
+Après la revue indépendante 04.3, Noureddine a validé [working-02](QA.md#l011).
+La version applicative `68341d1` est poussée sur `feat/portfolio-redesign`.
+[Preview de L01](QA.md#preview-de-l01) déployée, rendu protégé par SSO.
+Les décisions de [DESIGN](DESIGN.md) portent sur le Header et le Hero.
+Prochaine intervention sur le chat, sans fusion sur `main`.
 
 [AGENTS](../../AGENTS.md) définit le cycle de travail. [BRIEF](BRIEF.md) cadre
 le produit, [DESIGN](DESIGN.md) l’interface et [QA](QA.md) les preuves.
@@ -51,8 +52,8 @@ Chaque lot fournit aussi un relevé QA et une mise à jour du présent plan.
 
 | ID | Dépendances | État | Critères propres dans [QA](QA.md) |
 | --- | --- | --- | --- |
-| L01 | P03 et E02 validées | Working-02 validé le 16 décembre 2026 après 04.3 | [UI-01 à UI-04 et L01-R01](QA.md#l011) |
-| L-IA | L01 pour les tokens, référence chat de P03 | À faire en priorité après L01 | CHAT-01, CHAT-02, CHAT-03, CHAT-04, CHAT-05, CHAT-06 |
+| L01 | P03 et E02 validées | Working-02 validé et lot clôturé le 16 décembre 2026, `68341d1` | [UI-01 à UI-04 et L01-R01](QA.md#l011) |
+| L-IA | L01 pour les tokens, référence chat de P03 | Ouvert le 16 décembre 2026, cadrage de la Conversation 05 | CHAT-01, CHAT-02, CHAT-03, CHAT-04, CHAT-05, CHAT-06 |
 | L02 | L01 et E03, E04 pour les cas présentés | À faire | WORK-01, WORK-02 |
 | L03 | L02 pour l’ordre, E01 et E05 pour les faits | À faire | EXP-01 |
 | L04 | L02 pour les renvois, E06 pour les justificatifs | À faire | EXPERT-01, CERT-01 |
@@ -132,6 +133,23 @@ de 04.3 dans le suivi de [QA](QA.md#validation-de-l01). Reprendre OBS-01 avec
 Location en L05, OBS-02 au prochain contrôle de navigation et OBS-03 avec T03.
 
 ### L-IA — Interface et accessibilité du chat
+
+**Conversation 05 — L-IA.** Ouverture autorisée par Noureddine après validation
+de working-02. Relever le HEAD de reprise et comparer les sources à `68341d1`.
+L’implémentation du chat reste à faire. Commencer par confronter les
+[défauts de P03](QA.md#p03) au [contrat du chat](QA.md#contrat-du-chat-à-préserver)
+et aux [preuves de L01.1](QA.md#l011).
+
+1. Cartographier le lanceur, le panneau fermé, l’accueil, l’historique, la
+   saisie, le flux et les erreurs. Vérifier A04, A08 à A10, la fin des messages
+   longs, l’alerte d’historique et la reprise après limitation simulée.
+2. Avant de coder, proposer et critiquer les deux thèmes, la typographie et
+   les wireframes mobile et desktop. La palette validée reste actuellement
+   limitée à `.portfolio-intro`. Contrôler tout élargissement de sa portée.
+3. Préserver la session, le brouillon et les contrats AI SDK. Rejouer CHAT-01
+   à CHAT-06 selon les contextes disponibles, ainsi que L01-R01. Utiliser une
+   copie isolée et des données fictives, intercepter le chat avant navigation.
+   Consigner les limites de la variante intégrée et du clavier virtuel.
 
 - **Livrer** un lanceur sans recouvrement et des variantes modal et embedded
   lisibles dans les deux thèmes. Traiter l’accueil blanc, la croix, la cible
@@ -269,3 +287,5 @@ vérification du déploiement.
 | 2026-12-16 | L01 | Conversation 04. [Vérifications et preuves locales](QA.md#l01). Modifications de `app/globals.css`, `app/layout.tsx`, `components/header.tsx` et `components/hero.tsx`. Ajout de `components/assistant-diagram.tsx`. | E02 validée pour L01. Revue graphique attendue, T02 bloqué. Ordre de page, primitives et chat inchangés. |
 | 2026-12-16 | L01.1 | Conversation 04.2 après revue 04.1. [L01-R01 et non-régression](QA.md#l011). Seule la signature dans `components/header.tsx` change côté application. | Validation humaine de working-02 et des choix visuels attendue. T02 reste bloqué. Aucun lot suivant ouvert. |
 | 2026-12-16 | L01 · validation | Revue indépendante 04.3 puis validation explicite de working-02 par Noureddine. Clôture 04.4, [référence graphique](DESIGN.md) et [contrôles](QA.md#validation-de-l01). | Versionnement et push de L01 autorisés sur la branche de refonte. Contrôler la Preview puis ouvrir L-IA. |
+| 2026-12-16 | L01 · clôture | Commit applicatif `68341d1` poussé, SHA distant confirmé. [Preview](QA.md#preview-de-l01) réussie, accès anonyme redirigé vers Vercel SSO. | Rendu distant à reprendre avec accès autorisé et interception préalable. L01 clôturé sur la validation locale. |
+| 2026-12-16 | L-IA · ouverture | Conversation 05 ouverte dans le plan à la demande de Noureddine. | Cadrage du chat et critères CHAT-01 à CHAT-06. Aucune modification du chat à cette étape. L06 reste fermé. |

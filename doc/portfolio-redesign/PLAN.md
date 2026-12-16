@@ -1,0 +1,202 @@
+# Plan de refonte et suivi des décisions
+
+**Point de reprise au 16 décembre 2026** — P02 et sa révision 02.1 ont reçu
+la validation humaine définitive. La prochaine phase, P03, n’a pas commencé.
+Elle sera ouverte dans une conversation distincte pour établir la référence
+technique et visuelle avant toute implémentation.
+
+[AGENTS](../../AGENTS.md) définit le cycle de travail. [BRIEF](BRIEF.md) cadre
+le produit, [DESIGN](DESIGN.md) l’interface et [QA](QA.md) les preuves.
+Conserver les identifiants même si l’ordre change. Seule une décision humaine
+permet d’inscrire « Validé » avec date, périmètre et référence de la décision.
+
+## Phases de préparation
+
+| ID et état | Objectif, périmètre et livrable | Dépendances, fichiers et exclusions | Sortie attendue |
+| --- | --- | --- | --- |
+| P00 · Préparation rapportée | Préparer branche, Preview et skill. Repères communiqués dans BRIEF. | Dépôt initial, `.agents/skills/frontend-design/` et `skills-lock.json`. Aucune refonte. | Branche et skill présents localement. Correspondance distante à confirmer par REF-01. |
+| P01 · Audit terminé selon le rapport, A+ validée | Explorer structure, rendu en production et directions. Constats repris dans QA. | P00, README, `app/` et `components/` en lecture. Aucune correction. | Orientation A+ actée. Mesures historiques à reproduire via REF-02. |
+| P02 · Validée le 16 décembre 2026, révision 02.1 incluse | Produire les cinq documents et relier décisions, lots et critères. | P01, `AGENTS.md` et quatre Markdown sous `doc/portfolio-redesign/`. Versionnement limité à ces documents. Aucun code, test applicatif, appel au chat ou capture. | DOC-01 et DOC-02 réussis. Validation humaine définitive reçue. |
+| P03 · Prochaine phase, non commencée | Figer un état technique et visuel reproductible et classer les anomalies. | À ouvrir séparément après P02. Lire `app/`, `components/`, `tests/`, configurations et workflows. Renseigner QA et PLAN, preuves autorisées à l’emplacement prévu dans QA. Aucun correctif. | REF-01, REF-02, REF-03. Résultats ou blocages motivés et périmètre comparable accepté avant chaque lot. |
+
+Un défaut mesuré en P03 peut faire partie de la référence. Ne pas exiger que
+la refonte soit déjà réalisée pour clôturer l’inventaire. Si un contrôle utile
+est bloqué, ne pas conclure à l’absence de régression sur ce point.
+
+## Ordre proposé et suivi des lots
+
+Les chemins de composants ci-dessous sont relatifs à `components/`. Les fichiers
+cités sont des candidats à inspecter. Revoir le périmètre avant toute modification.
+Chaque lot fournit aussi un relevé QA et une mise à jour du présent plan.
+
+| ID | Dépendances | État | Critères propres dans [QA](QA.md) |
+| --- | --- | --- | --- |
+| L01 | P03 et arbitrage E02 sur les textes modifiés | À faire | UI-01, UI-02, UI-03, UI-04 |
+| L-IA | L01 pour les tokens, référence chat de P03 | À faire en priorité après L01 | CHAT-01, CHAT-02, CHAT-03, CHAT-04, CHAT-05, CHAT-06 |
+| L02 | L01 et E03, E04 pour les cas présentés | À faire | WORK-01, WORK-02 |
+| L03 | L02 pour l’ordre, E01 et E05 pour les faits | À faire | EXP-01 |
+| L04 | L02 pour les renvois, E06 pour les justificatifs | À faire | EXPERT-01, CERT-01 |
+| L05 | L01, E01 pour toute évolution du CV, coordination avec L-IA | À faire | CONTACT-01, FOOT-01 |
+| L06 | L01 et L-IA validés, décision E07 positive | Optionnel, accès non autorisé à ce stade | ENTRY-01, CHAT-01 à CHAT-06 |
+| L-TECH | P03 et mandat distinct pour les sujets retenus | À instruire séparément | TECH-01, TECH-02 |
+| V01 | Lots retenus revus, écarts et backlog arbitrés, Preview identifiée | En attente | FINAL-01, FINAL-02 |
+| PUB | V01 validée et autorisation explicite de publication | En attente | PUB-01 |
+
+Pour chaque lot de code, appliquer GIT-01 et RUN-01 à RUN-05 selon les conditions
+de QA. Pour les lots UI, ajouter RESP-01, VIS-01 et A11Y-01 à A11Y-04,
+y compris sur les sections adjacentes. Refaire les contrôles touchés lors de la
+vérification Preview. Un blocage de L-IA interdit la promotion depuis le hero.
+L02 à L05 peuvent avancer selon leurs propres dépendances.
+
+### L01 — Fondations, Header et Hero
+
+- **Livrer** une hiérarchie de tokens commune, les deux thèmes, le header compact
+  et un hero qui identifie immédiatement l’auteur. Premier accès vers les projets.
+- **Fichiers possibles** — `app/globals.css`, `app/layout.tsx`, `header.tsx`,
+  `hero.tsx`, `ui/blurMotion.tsx` et `ui/button.tsx`.
+- **Exclure** la réorganisation de la page, tout nouveau déclencheur du chat et
+  tout nouveau lien CV non validé. Le schéma descriptif reste autonome.
+  Si E01 demeure ouvert, reporter les accès CV au lot L05 et le noter ici.
+
+**Étapes internes de L01**
+
+1. Explorer et comparer les palettes, familles typographiques et compositions
+   de DESIGN sur les textes réels. Justifier la piste à essayer.
+2. Limiter l’implémentation aux fondations, au Header et au Hero. Traiter
+   le h1, le flou initial, le mouvement réduit, le focus, les contrastes,
+   les attributs ARIA du menu, Échap et les ancres.
+3. Effectuer les vérifications techniques et visuelles transversales et les
+   contrôles UI-01 à UI-04. Vérifier les effets des tokens partagés sur le reste
+   de la page. Consigner les résultats et les limites dans QA.
+4. Présenter les rendus desktop et mobile, chacun en thème clair et sombre,
+   avec les dimensions testées et les mesures de contraste.
+5. Faire une revue critique des quatre rendus au regard du BRIEF et recueillir
+   la validation humaine des choix graphiques. Si une correction est demandée,
+   vérifier et présenter à nouveau les rendus concernés.
+
+Attendre la validation humaine du rendu de L01 avant de généraliser les nouveaux
+traitements graphiques aux autres sections. Après validation, mettre à jour
+`DESIGN.md` en distinguant les choix définitivement retenus des propositions
+antérieures. Poursuivre en priorité avec L-IA.
+
+### L-IA — Interface et accessibilité du chat
+
+- **Livrer** un lanceur sans recouvrement et des variantes modal et embedded
+  lisibles dans les deux thèmes. Traiter l’accueil blanc, la croix, la cible
+  `aria-controls`, le focus du panneau fermé, son confinement en modal ouverte
+  et sa restitution. Préserver l’état, les échanges et la saisie.
+- **Fichiers possibles** — `portfolio-chat.tsx`, primitives `ui/` et, si nécessaire,
+  `app/globals.css`. Consulter `app/page.tsx` et les contrats décrits dans QA.
+- **Exclure** le CTA du hero, la publication de `app/chat` et toute modification
+  serveur, stockage, outils ou quotas. Faire valider les résultats fonctionnels
+  et d’accessibilité avant L06. Des tests externes bloqués restent signalés.
+
+### L02 — Ordre de lecture et Selected Work
+
+- **Livrer** l’ordre cible du BRIEF, les quatre mini études de cas et leurs liens.
+  Mesurer la position du premier projet. Documenter le choix du premier cas,
+  le rôle personnel, les décisions et les preuves autorisées. Isoler le prévu
+  du livré pour ReKrute.
+- **Fichiers possibles** — `app/page.tsx`, `projects.tsx`, `header.tsx`,
+  `footer.tsx` et ressources approuvées dans `public/`.
+- **Exclure** les refontes internes des sections déplacées, les démos fictives
+  et les changements de comportement du chat.
+
+### L03 — Professional Experience
+
+- **Livrer** un parcours lisible par poste, avec dates, contexte, contributions,
+  état des fonctionnalités et liens explicites. Vérifier chaque affirmation modifiée.
+- **Fichier possible** — `experience.tsx`.
+- **Exclure** les informations non autorisées, captures internes, modifications
+  du CV et qualification implicite de travaux en cours comme terminés.
+
+### L04 — Technical Expertise et Certifications
+
+- **Livrer** des domaines concis reliés à des réalisations et une liste de
+  justificatifs avec Education. Comparer la longueur mobile à P03.
+- **Fichiers possibles** — `skills.tsx`, `certifications.tsx`, `projects.tsx`
+  uniquement si une ancre de renvoi est nécessaire.
+- **Exclure** nouvelles qualifications sans preuve, jauges de niveau inventées
+  et suppression silencieuse de formations ou de liens.
+
+### L05 — Contact et Footer
+
+- **Livrer** les moyens de contact, le CV public et les liens rapides accessibles.
+  Diagnostiquer les débordements à 320 et 360 px, contrôler les chaînes longues,
+  la localisation et la place du lanceur. Intégrer les accès CV différés si E01
+  est résolu, puis rejouer UI-02 et UI-03.
+- **Fichiers possibles** — `contact.tsx`, `footer.tsx`, éventuellement `header.tsx`
+  et `hero.tsx` pour les seuls accès CV.
+- **Exclure** formulaire simulé, service d’envoi, remplacement des PDF, indexation
+  et refonte de la modal.
+
+### L06 — Accès facultatif depuis le hero
+
+- **Livrer si retenu** « Try the assistant » ouvrant le chat existant, avec
+  continuité de session et retour au bon déclencheur. Tester l’alternance entre
+  les accès. Si E07 est négatif, garder le schéma et consigner l’arbitrage.
+- **Fichiers possibles** — `hero.tsx`, `portfolio-chat.tsx` et `app/page.tsx`.
+- **Exclure** nouvelle route, session parallèle et nouvelle architecture imposée.
+  Aucun bouton factice ou inactif en attendant l’accord.
+
+### L-TECH — Qualité technique et CI/CD
+
+- **Livrer** un diagnostic par ticket T01 à T07, les décisions humaines et, sur
+  mandat spécifique, des correctifs séparés avec preuves avant/après.
+- **Fichiers possibles selon ticket** — `next.config.mjs`, `tsconfig.json`,
+  `package.json`, `pnpm-lock.yaml`, `vitest.config.ts`, `tests/`, `.gitignore`,
+  `README.md`, `.github/workflows/`.
+- **Exclure** changements graphiques, publication de routes locales, migration
+  d’hébergement ou retrait d’un workflow sans arbitrage explicite.
+
+### V01 et PUB — Validation générale puis publication
+
+- **V01** — Rejouer le parcours complet et la matrice QA sur le candidat identifié,
+  comparer à P03, consigner les décisions et les risques résiduels dans PLAN et QA.
+  Aucune modification opportuniste. Réouvrir le lot concerné en cas d’écart.
+  Obtenir une validation globale sur le SHA retenu, sans fusion pendant V01.
+- **PUB** — Après autorisation distincte, appliquer la procédure Git et Vercel
+  approuvée pour `main`. Vérifier le déploiement de production, les parcours
+  critiques autorisés et la correspondance de version. Consigner URL, date,
+  version précédente et résultat dans QA et PLAN. En cas d’incident, signaler
+  et suivre la procédure de retour approuvée. Aucun correctif direct improvisé.
+
+## Backlog technique distinct
+
+Tous les tickets sont ouverts. Le diagnostic statique est rattaché au commit P02.
+Une hypothèse d’échec ne vaut pas résultat de CI.
+
+| ID | Observation et prochaine décision |
+| --- | --- |
+| T01 | `typescript.ignoreBuildErrors: true` dans Next malgré TypeScript strict. Obtenir un relevé `tsc` séparé puis décider du rétablissement du contrôle au build. |
+| T02 | `lint` lance `eslint .`. Aucune dépendance ESLint directe ni configuration dédiée suivie identifiée. Confirmer la disponibilité avant exécution et décider du traitement. |
+| T03 | Onze fichiers de tests suivis sous `tests/lib/` sur GitHub et ses outils, Vitest en environnement Node. Aucun test UI suivi identifié. Évaluer couverture frontend et isolation du test local Pinecone ignoré. |
+| T04 | `tsconfig.tsbuildinfo` est suivi. Évaluer la gestion de cet artefact sans le supprimer ni masquer des changements dans un lot visuel. |
+| T05 | `app/chat/page.tsx` existe localement, `app/chat` est ignoré. Clarifier son usage et les différences avec un checkout propre. Ne pas le lier depuis le site. |
+| T06 | Pages (`nextjs.yml`, Node 20) et Azure (`main_nelfatimi.yml`, Node 24.x) ciblent un push sur `main` ou un lancement manuel. Pages configure Next puis attend `./out`. Aucun export statique explicite dans Next, API dynamique à préserver. Vérifier les journaux autorisés, les artefacts et le rôle de chaque hébergement face à Vercel avant décision. |
+| T07 | Le README cite un exemple d’environnement absent des fichiers suivis. Son diagramme montre les deux outils à la suite. Clarifier la préparation sans secret, la mémoire serveur, l’identifiant local et le recours conditionnel aux outils. |
+
+## Backlog éditorial et validations humaines
+
+| ID | Décision ouverte | Lot concerné |
+| --- | --- | --- |
+| E01 | Choisir la source professionnelle, confirmer le PDF public et traiter séparément tout besoin de synchronisation avec l’index. | L01, L03, L05 |
+| E02 | Harmoniser le métier entre hero, métadonnées, Contact et Footer. Valider texte anglais, portrait, disponibilité et opportunités. | L01, L05 |
+| E03 | Justifier l’ordre et la visibilité des projets. Comparer le portfolio comme preuve directement accessible et ReKrute comme exemple complémentaire après le hero. | L02 |
+| E04 | Confirmer rôle, état, droits, liens, visuels et démos de chaque projet, notamment dbt planifié pour ReKrute. | L02 |
+| E05 | Confirmer périodes, mention « Current Position » chez VTC France, travaux livrés ou en cours, confidentialité et liens professionnels. | L03 |
+| E06 | Vérifier domaines, attestations et organismes. Deux valeurs actuelles « Professional Certification » ne nomment pas un émetteur. | L04 |
+| E07 | Décider de promouvoir le chat uniquement après validation fonctionnelle et accessible de L-IA. | L06 |
+
+## Passage à la conversation suivante
+
+À chaque reprise, suivre [AGENTS](../../AGENTS.md). Mettre à jour la ligne du lot,
+les tickets arbitrés et le journal ci-dessous. Reporter les mesures uniquement
+dans QA avec leur identifiant. Distinguer revue locale, validation humaine et
+vérification du déploiement.
+
+| Date | Lot | Travail et référence | Décision ou prochaine action |
+| --- | --- | --- | --- |
+| 2026-12-15 | P02 | Lecture statique sur `83c9748` et rédaction des cinq documents | Revue humaine attendue. Aucun accord de versionnement ou d’implémentation enregistré. |
+| 2026-12-15 | P02 | Revue humaine et révision de la règle de branche, des compositions, de la validation de L01 et des dimensions historiques | Structure, direction A+, responsabilités et méthode retenues. Validation définitive de P02 attendue. P03 reste à ouvrir. |
+| 2026-12-16 | P02 | Contrôle local final des cinq documents et des quatre ajustements de la révision 02.1 | Validation humaine définitive de P02 et de la révision 02.1 dans la Conversation 02 « Final Validation, Commit & Push ». Commit et push documentaires autorisés sur `feat/portfolio-redesign`. P03 non commencée. |

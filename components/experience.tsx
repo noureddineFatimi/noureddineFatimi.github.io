@@ -5,9 +5,9 @@ export function Experience() {
     {
       company: 'VTC France',
       position: 'Front-End & AI Developer',
-      period: 'Oct 2026 - Dec 2026 (3 months)',
+      period: 'Oct 2026 - Nov 2026 (2 months)',
       location: 'Casablanca, Morocco',
-      type: 'CDD - Current Position',
+      type: 'CDD',
       highlights: [
         'Redesign and modernization of a fleet management and logistics tracking platform: built an interactive 3D dashboard (React.js, JavaScript, HTML/CSS, Three.js / React Three Fiber) and improved the overall UI/UX',
         'Integration of PHP REST APIs, real-time GPS tracking, map-based visualization, and design of fleet and logistics KPIs',

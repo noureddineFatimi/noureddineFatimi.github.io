@@ -957,3 +957,574 @@ La validation humaine porte sur working-02 en local. Console, rendu, navigation
 et chat sur cette Preview restent à vérifier avec accès autorisé et interception
 avant navigation. Aucun service réel du chat ni environnement de production
 n’a été testé. Les contrôles CHAT-01 à CHAT-06 de L-IA restent à exécuter.
+
+## L-IA
+
+**16 décembre 2026 · Conversation 05.1 · working-01 validé en local par Noureddine.**
+[D1 à D3](DESIGN.md#l-ia--conversation-panel) validées pour l’implémentation.
+Les résultats concernent le client local. Le lot reste ouvert.
+
+### Version et protocole de L-IA
+
+Windows 10.0.19045, fuseau de travail Africa/Casablanca, Node 24.14.0,
+pnpm 10.34.5, Next 16.2.6, Playwright Python 1.62.0 et Chromium 151.0.7922.34
+sans interface. Branche `feat/portfolio-redesign`, HEAD initial et final
+`68c1cf18ba4c5397a26a12f55c05f9748b9b0062`. Seuls PLAN et QA différaient
+de `68341d1` avant la mission. Arbre initial propre.
+
+- Archive Git hors dépôt, quatre sources superposées, dépendances existantes
+  copiées, 2 408 jonctions internes vérifiées. Reprise avec Robocopy pour les
+  chemins longs. Aucun fichier d’environnement réel, cache Next initial,
+  `app/chat` ou test local du retriever. Scripts, découverte des onze suites
+  et simulations examinés. Variables système sélectionnées, pnpm hors ligne,
+  télémétrie désactivée, connexions Node externes bloquées et paramètres
+  fictifs du [build P03](#p03) limités aux processus de compilation.
+- Sources finales vérifiées par préfixes SHA-256 avant et après exécution.
+  `app/page.tsx` → `f3ad08cb163b`, `components/header.tsx` → `516b40f9988c`,
+  `components/portfolio-chat.tsx` → `9971a1b385b2`,
+  `components/portfolio-chat.module.css` → `27745d698ee4`.
+  Entre les captures et le dernier build, retrait d’une ligne vide finale
+  dans chacun des deux fichiers du chat. Les onze ressources JS et CSS
+  référencées par le HTML testé sont identiques octet par octet après ce retrait.
+- HTML prérendu et ressources du build de l’accueil, client hydraté sans
+  serveur Next. Interception Playwright **avant** navigation, contextes
+  vierges, service workers du site bloqués, Analytics neutralisé, refus
+  par défaut. Origine `http://127.0.0.1:18551/` pour la matrice, même hôte
+  aux ports 18552 (échanges), 18553 (accessibilité), 18554 (signature),
+  18555 (zoom), 18557 (défilement) et 18558 (ancres et compléments).
+  GET remplacés par des listes fictives ou un échec contrôlé. POST interceptés,
+  erreurs simulées ou réponse d’un serveur de test en boucle locale, qui sert
+  aussi le seul PDF public pour le contrôle de téléchargement.
+- Build temporaire distinct pour `http://127.0.0.1:18556/embedded` et
+  `http://127.0.0.1:18556/initial`. Chaque montage est entouré de deux boutons
+  témoins. Pas de route ajoutée au dépôt. Historique et questions fictifs,
+  aucune valeur d’identifiant dans les preuves. Aucun appel réel, aucune Preview.
+
+### Journal du 16 décembre 2026 · L-IA
+
+| Contrôle et passage | Statut | Résultat |
+| --- | --- | --- |
+| GIT-01 | Réussi | État, HEAD, diff complet, index et ajouts vérifiés. Deux lignes vides finales corrigées. Les deux `diff --check` passent. Aucun changement de `next-env.d.ts`, `tsconfig.tsbuildinfo`, lockfile ou ancienne preuve dans le dépôt. |
+| RUN-01 | Réussi | `pnpm test`, code 0. Vitest 5,89 s au dernier passage, 11 fichiers sur 11, 74 tests réussis, aucun ignoré. Test local absent par construction. Ces suites ne couvrent pas le client. |
+| RUN-02 | Réussi | `pnpm exec tsc --noEmit --incremental false`, code 0, aucun diagnostic. Dernier passage après build en 20,79 s. |
+| RUN-03 | Réussi | `pnpm build`, code 0 en 31,14 s, compilation 18,7 s. 4/4 pages, statiques `/` et `/_not-found`, dynamique `/api/chat`. Typage sauté par Next (T01). Le build supplémentaire avec les deux montages temporaires a également réussi. |
+| RUN-04 | Bloqué | T02 préexistant. Aucune commande ESLint dans le PATH ou les binaires du projet, aucune dépendance directe ni configuration dédiée suivie. `pnpm lint` non lancé. |
+| RUN-05 | Réussi | Aucun avertissement ou échec inattendu au chargement, changement de thème, navigation, zoom ou chat. Les quatre échecs réseau provoqués par thème et ceux des reprises sont attendus. |
+| VIS-01 · premier rendu | Échoué | Petit coin du bouton flottant visible sous le panneau. Espacement irrégulier entre blocs Markdown. Masquage du bouton flottant à l’ouverture, reprise des marges et du code. |
+| CHAT-02 · premier contrôle renforcé | Échoué | Tab confiné et fond masqué dans l’arbre, mais `focus()` pouvait encore atteindre la signature. Ajout de `inert` sur main pendant l’ouverture et reprise des contrôles. |
+| RESP-01 · chat et Header | Réussi | A04 non reproduite sur les huit formats et les largeurs complémentaires. Détails ci-dessous. |
+| RESP-01 · document entier | Échoué | A03 préexistante. Courriel de Contact, 358 px de document à 320. Aucun rognage ajouté. |
+| VIS-01 · reprise | Réussi | Comparaison avec P03 et L01, deux thèmes, Header, Hero, sections voisines et parcours du chat. Rendus locaux validés en 05.1. |
+| A11Y-01 · L-IA | Réussi | Arbre anglais, dialogue nommé, focus interne, clavier, contrôle programmatique du fond, fermeture et restitution. Observations voisines ci-dessous. |
+| A11Y-02 · L-IA | Réussi | Contrastes rendus du chat au-dessus des cibles mesurées. |
+| A11Y-02 · sections voisines | Échoué | A06 préexistante, organisme de certification à 2,68 en clair. |
+| A11Y-03 | Réussi | Nom net. Défilement de smooth à auto, transitions de 150 ms à zéro en réduction. |
+| A11Y-04 · L-IA | Réussi | Zoom navigateur réel à 200 % dans chaque thème, navigation, téléchargement et chat. Cibles principales de 44 px minimum dans la matrice. |
+| CHAT-01 | Réussi | Ouverture, trois fermetures, reprise du défilement et du brouillon. A04 et A08 corrigées dans les cas observés. |
+| CHAT-02 · reprise | Réussi | A09 et A10 corrigées. Aucun contrôle du chat fermé accessible, une cible valide, fond inerte y compris par script. |
+| CHAT-03 | Réussi | Même session et deux tours restitués une seule fois, transport simulé. |
+| CHAT-04 | Réussi | Saisie, composition synthétique, deux modes d’envoi, exclusion mutuelle, flux progressif et Markdown. |
+| CHAT-05 | Réussi | Quatre erreurs simulées, alertes entièrement visibles, envoi manuel possible, aucun doublon observé. |
+| CHAT-06 · client | Réussi | Modal, initialOpen et embedded, lecture, longs messages, suivi, état accessible. |
+| CHAT-06 · clavier virtuel sur téléphone | Bloqué | Aucun appareil mobile réel dans le protocole. La simulation tactile et le redimensionnement ne suffisent pas. |
+| CHAT-03 à CHAT-05 · services réels | Bloqué | Hors autorisation. Aucune conclusion sur Redis, le modèle, les outils, les quotas ou la persistance distante. |
+| L01-R01 | Réussi | Deux témoins et quatorze activations, puis deux parcours complémentaires avec paramètres. Un document et un GET par parcours, zéro POST. |
+
+### Parcours et mesures du chat
+
+**CHAT-01 et CHAT-02.** Clic, Entrée et Espace dans la matrice. Croix,
+clic extérieur dans la marge et Échap rendent tous le focus au bouton d’origine.
+Le document défile de nouveau de 350 px. Avec clic par coordonnées ou ouverture
+clavier à `/#projects`, position maintenue avant, pendant et après à 390, 1024
+et 1440 (6 500, 3 482 et 3 436 px). Un clic automatisé ayant recentré la
+page à 6 078 px à 390, contrôle refait directement aux coordonnées du bouton.
+
+À 320, 390 et 1440 dans les deux thèmes, 32, 32 et 37 arrêts dans chaque sens
+panneau fermé. Aucun arrêt dans le portail masqué. Une seule cible de
+`aria-controls` ouverte ou fermée après hydratation, `aria-expanded` synchronisé.
+Ouvert, dialogue « Portfolio assistant », champ au focus à vide, croix au
+toucher simulé, pendant le chargement ou avec historique. Treize Tab puis
+treize Maj + Tab restent dans le dialogue. Navigation absente de l’arbre,
+tentative de focus externe refusée. À la fermeture, le champ disparaît de
+l’arbre accessible. En remontant la page au clavier, le bord supérieur
+d’un lien de Certifications à 320 et de Projects à 1440 se situe à 59,78 et
+71,75 px pour des Headers de 60 et 72 px. Écart inférieur à 0,3 px,
+sans contrôle masqué constaté. Origine de cet arrondi indéterminée.
+
+**CHAT-03 et CHAT-04.** À 360 × 800 dans chaque thème, GET initial retenu
+puis libéré avec une liste vide. Les deux exemples remplissent le champ et
+lui rendent le focus sans POST. Vide et espaces refusés, 1 001 caractères
+ramenés à 1 000. Maj + Entrée insère une ligne. Les événements synthétiques
+avec `isComposing` et code 229 ne déclenchent rien. Entrée puis bouton
+produisent chacun un POST avec uniquement `sessionId` et `question`.
+Identifiant comparé en mémoire avec `portfolio-chat-session-id` dans
+`sessionStorage` et les GET. Pendant la réponse, lecture seule pour conserver
+le focus, bouton désactivé, Entrée et soumission forcée sans POST supplémentaire.
+
+Flux local UI Message Stream v1, `text/event-stream`, événements start,
+text-start, deux text-delta espacés de 1,2 s, text-end, finish et [DONE].
+Gras visible avant la fin. Fermeture pendant le premier flux, réouverture
+avec réponse complète, champ vide et réutilisable. Trois éléments de liste,
+lien, paragraphes, code en ligne et bloc rendus. Rechargement du même onglet
+avec quatre messages fictifs, deux réponses sans doublon, deux documents,
+deux GET et deux POST au total. Ce scénario vérifie la continuité du client.
+
+**CHAT-05.** GET 503, POST 400, POST 429 et coupure réseau simulée donnent
+quatre textes distincts avec `role="alert"` près du champ. Après 503, envoi
+réussi. Pour les trois échecs de POST avant réponse, suppression du dernier
+message utilisateur provisoire par `setMessages`, texte rendu à la saisie.
+Fermeture et réouverture sans nouvelle tentative. Au renvoi explicite,
+`clearError` puis `sendMessage` donnent une seule question et une réponse.
+Deux refus 429 consécutifs, puis succès à la troisième action manuelle avec
+1 000 caractères, également vérifiés en tactile simulé. Pas de délai client,
+de modification des quotas ni de preuve d’idempotence côté serveur.
+
+**CHAT-06.** À 390 × 844, test de charge avec question de 940 caractères,
+lien très long, chaîne continue et bloc de code. Fil de 4 403 px pour 637
+visibles, largeur 372 / 372, distance au bas de zéro après restauration.
+En cours de flux, lecture à 150 px maintenue, « Jump to latest » rejoint
+la fin et cible le fil. Position de 500 px préservée après réouverture.
+En bas, sept relevés espacés de 450 ms restent à moins de 1 px de la fin
+jusqu’à 6 986 px. À 360 × 400 simulé, champ de y=332,78 à 376,78 et fil
+de 344 / 344 px. La zone de statut change trois fois, « Sending question… »,
+« Writing answer… » puis « Answer available. ». Les fragments du fil ne
+sont pas dans la région dynamique. Lecture vocale humaine non exécutée.
+
+Dans le montage intégré à 390, historique long en bas, navigation depuis
+et vers les deux témoins sans piège ni dialogue, un envoi et une réponse
+supplémentaire. À 360, `initialOpen` ouvre et cible le dialogue dès le départ,
+Échap rend le focus. Les deux montages ont été rejoués en clair et sombre.
+Un premier GET restait suspendu au rechargement dans le banc d’essai et
+un sélecteur de code rencontrait deux blocs après réutilisation du flux.
+Scénarios écartés puis réussis après réinitialisation des simulations.
+
+### Écrans, contrastes et non-régression
+
+Chromium en-US, zoom 100 %, DPR 1, thèmes système vérifiés par le style
+calculé. Images décodées, polices prêtes, hydratation et GET stabilisés puis
+350 ms. Mesures communes aux deux thèmes en px CSS. Une ligne par hauteur.
+
+| Format | Premier écran | Lanceur | Bas du CTA projets | Pas de balayage par thème |
+| --- | --- | --- | ---: | ---: |
+| 320 × 568 | [Clair](captures/L-IA/working-01/320x568-light-hero.png) · [Sombre](captures/L-IA/working-01/320x568-dark-hero.png) | Header 44 × 44 | 434,41 | 342 |
+| 360 × 740 | [Clair](captures/L-IA/working-01/360x740-light-hero.png) · [Sombre](captures/L-IA/working-01/360x740-dark-hero.png) | Header 104 × 44 | 443,72 | 319 |
+| 360 × 800 | [Clair](captures/L-IA/working-01/360x800-light-hero.png) · [Sombre](captures/L-IA/working-01/360x800-dark-hero.png) | Header 104 × 44 | 443,72 | 318 |
+| 390 × 844 | [Clair](captures/L-IA/working-01/390x844-light-hero.png) · [Sombre](captures/L-IA/working-01/390x844-dark-hero.png) | Header 104 × 44 | 450,66 | 301 |
+| 768 × 1024 | [Clair](captures/L-IA/working-01/768x1024-light-hero.png) · [Sombre](captures/L-IA/working-01/768x1024-dark-hero.png) | Header 44 × 44 | 447,75 | 210 |
+| 1024 × 768 | [Clair](captures/L-IA/working-01/1024x768-light-hero.png) · [Sombre](captures/L-IA/working-01/1024x768-dark-hero.png) | Header 104 × 44 | 562,52 | 154 |
+| 1440 × 900 | [Clair](captures/L-IA/working-01/1440x900-light-hero.png) · [Sombre](captures/L-IA/working-01/1440x900-dark-hero.png) | Marge 104 × 48 | 572,69 | 148 |
+| 1920 × 1080 | [Clair](captures/L-IA/working-01/1920x1080-light-hero.png) · [Sombre](captures/L-IA/working-01/1920x1080-dark-hero.png) | Marge 104 × 48 | 572,69 | 144 |
+
+**RESP-01.** Parcours par pas de 40 px jusqu’au Footer avec contrôle du
+centre du bouton. Pour les positions flottantes, projection des rectangles
+des fragments de texte, images, SVG et liens sur toute la course verticale.
+Aucune intersection dans cette colonne. En mode Header, contrôle des boîtes
+de la signature, des liens, du menu et du lanceur. Le Header reste à 60 px
+puis 72 px dès 768. Vérification géométrique à 41 largeurs supplémentaires
+par thème entre 319 et 1680 px, dont 351/352/353, 767/768/769, 879/880/881,
+1279/1280/1281 et 1407/1408/1409. Balayage repris de part et d’autre des
+quatre dernières bascules. Aucun excès mesuré dans le fil. Le document a
+la largeur du viewport dans la matrice sauf à 320.
+
+**A11Y-02.** À 390, couleurs calculées de Chromium, conversion canvas sRGB
+et luminance relative selon P03, hors anticrénelage. Les fonds mesurés du
+panneau sont opaques. Pour le focus de saisie, prendre le fond extérieur
+de la zone de composition. Les filets décoratifs ne délimitent pas le champ.
+
+| Paire mesurée | Clair | Sombre |
+| --- | ---: | ---: |
+| Titre, croix, réponse et saisie sur surface | 14,55 | 16,50 |
+| Texte d’introduction, indication et bord au repos | 5,88 | 9,33 |
+| Exemples et code sur surface secondaire | 12,54 | 13,25 |
+| Icône des exemples | 4,73 | 7,07 |
+| Texte du lanceur, question, envoi actif et lien sur surface | 5,49 | 8,80 |
+| Icône d’envoi désactivée | 5,06 | 7,49 |
+| Aide, alerte sur toile | 5,52 / 6,66 | 9,33 / 9,49 |
+| Focus pétrole sur toile | 5,16 | 8,80 |
+| Signature et Work | 13,67 / 5,16 | 16,50 / 8,80 |
+
+**A11Y-03 et A11Y-04.** Mouvement réduit activé avant navigation dans la
+matrice, comparaison en mode normal puis bascule à chaud à 390. Le h1 reste
+opaque sans flou. Le lanceur, la fermeture, les deux exemples, la saisie
+et l’envoi atteignent au moins 44 × 44. Profils du Footer inchangés, sous
+cette cible en P03. Zoom réel dans un profil Chromium temporaire par
+`chrome.tabs.setZoom`, `getZoom` à 2 et CDP. De 1418 × 802 à 709 × 401 CSS,
+DPR 2. Document de 709 px, navigation, h2 Contact à y=119,75, téléchargement
+local identique par SHA-256, envoi, fin de réponse, Échap et retour au lanceur.
+Les actions du Hero nécessitent le défilement. L’aide raccourcis disparaît
+sous 512 px de haut pour préserver la saisie.
+
+**L01 et L01-R01.** À 320 clair, 390 sombre et 1440 clair, six ancres par
+clic, Entrée et navigation au fragment sur le même document. Dix-huit
+accès directs à froid en contexte vierge réussis également. Cibles à moins
+de 1 px du Header. Les deux liens du Hero poursuivent la tabulation dans la
+section choisie. Menu ouvert par Espace et Entrée, Échap restitue le focus,
+Work le conserve à 767 → 768 → 767. Champ et brouillon conservés pendant
+les changements de largeur de 767 à 1440 puis 320. Le CTA projets, le nom
+et le portrait restent au premier écran. Les positions des projets et du
+CTA sont celles de [L01](#l01).
+
+Protocole [L01.1](#l011) à 390 sombre et 1440 clair. Témoin, racine défilée,
+lien du Hero, accès initial à `/#projects`, clic et Entrée, puis Hero au clic
+en mouvement normal. Focus sur la signature, menu refermé, retour à `/` et
+y=0, brouillon conservé. Origine temporelle inchangée. Précédent retrouve
+`/#projects` à y=6 500 et 3 436, Suivant restaure la racine. Même résultat
+depuis `/?qa=1` puis lien Projects, signature et Précédent vers
+`/?qa=1#projects` (OBS-02). URL navigateur vérifiée, valeurs internes du
+routeur non instrumentées. Séparateurs vides d’OBS-01 non vérifiés.
+
+### Revue visuelle de working-01
+
+| Comparaison | Avant | Après |
+| --- | --- | --- |
+| Accueil clair à 390 | [P03](captures/P03/d613cd3/390x844-light-chat.png) · [L01](captures/L01/working-02/390x844-light-chat.png) | [L-IA](captures/L-IA/working-01/390x844-light-chat.png) |
+| Accueil sombre à 390 | [P03](captures/P03/d613cd3/390x844-dark-chat.png) · [L01](captures/L01/working-02/390x844-dark-chat.png) | [L-IA](captures/L-IA/working-01/390x844-dark-chat.png) |
+| Copyright à 390 | [P03](captures/P03/d613cd3/390x844-light-footer.png) | [Clair](captures/L-IA/working-01/390x844-light-footer.png) · [Sombre](captures/L-IA/working-01/390x844-dark-footer.png) |
+| Contact à 320 | [P03](captures/P03/d613cd3/320x568-light-contact.png) · [L01](captures/L01/working-02/320x568-light-contact.png) | [Clair](captures/L-IA/working-01/320x568-light-contact.png) · [Sombre](captures/L-IA/working-01/320x568-dark-contact.png) |
+| Premier écran à 1440 | [P03](captures/P03/d613cd3/1440x900-light-hero.png) · [L01](captures/L01/working-02/1440x900-light-hero.png) | [Clair](captures/L-IA/working-01/1440x900-light-hero.png) · [Sombre](captures/L-IA/working-01/1440x900-dark-hero.png) |
+| Refus 429, question fictive différente | [P03](captures/P03/d613cd3/360x800-dark-mock-429.png) | [Clair](captures/L-IA/working-01/360x800-light-mock-429.png) · [Sombre](captures/L-IA/working-01/360x800-dark-mock-429.png) |
+
+En clair, l’accueil vide de P03 et de L01 retrouve un titre lisible et une
+sortie identifiable. Le panneau de 464 px à 1440 laisse voir l’auteur.
+L’accueil conserve une grande plage libre sur les écrans hauts. Les deux
+exemples restent groupés et la saisie demeure au même endroit d’un état
+à l’autre. À 320, l’icône seule demande davantage d’interprétation.
+L’autre compromis est la faible marge de clic extérieur sur téléphone,
+compensée par la croix de 44 px. LinkedIn et le copyright sont dégagés.
+Le défaut de largeur du courriel reste distinct. Sur les 16 premières vues,
+comparaison RGB avec L01 working-02 de y=72 à hauteur moins 120 px,
+hors Header et ancienne zone flottante. Aucune différence dans ce rectangle.
+
+| Vues complémentaires | Preuves |
+| --- | --- |
+| Accueil 320 | [Clair](captures/L-IA/working-01/320x568-light-chat.png) · [Sombre](captures/L-IA/working-01/320x568-dark-chat.png) |
+| Accueil 768 | [Clair](captures/L-IA/working-01/768x1024-light-chat.png) · [Sombre](captures/L-IA/working-01/768x1024-dark-chat.png) |
+| Accueil 1440 | [Clair](captures/L-IA/working-01/1440x900-light-chat.png) · [Sombre](captures/L-IA/working-01/1440x900-dark-chat.png) |
+| Conversation et brouillon | [Clair](captures/L-IA/working-01/1440x900-light-conversation.png) · [Sombre](captures/L-IA/working-01/1440x900-dark-conversation.png) |
+| Chargement | [Clair](captures/L-IA/working-01/360x800-light-loading.png) · [Sombre](captures/L-IA/working-01/360x800-dark-loading.png) |
+| Streaming | [Clair](captures/L-IA/working-01/360x800-light-stream.png) · [Sombre](captures/L-IA/working-01/360x800-dark-stream.png) |
+| Historique indisponible | [Clair](captures/L-IA/working-01/360x800-light-mock-503.png) · [Sombre](captures/L-IA/working-01/360x800-dark-mock-503.png) |
+| Refus 400 | [Clair](captures/L-IA/working-01/360x800-light-mock-400.png) · [Sombre](captures/L-IA/working-01/360x800-dark-mock-400.png) |
+| Réseau | [Clair](captures/L-IA/working-01/360x800-light-mock-offline.png) · [Sombre](captures/L-IA/working-01/360x800-dark-mock-offline.png) |
+| Lecture et retour au dernier message | [Clair](captures/L-IA/working-01/390x844-light-jump.png) · [Sombre](captures/L-IA/working-01/390x844-dark-jump.png) |
+| Markdown et chaînes de test | [Clair](captures/L-IA/working-01/390x844-light-long.png) · [Sombre](captures/L-IA/working-01/390x844-dark-long.png) |
+| Variante intégrée temporaire | [Clair](captures/L-IA/working-01/390x844-light-embedded.png) · [Sombre](captures/L-IA/working-01/390x844-dark-embedded.png) |
+| Focus du lanceur mobile | [Clair](captures/L-IA/working-01/390x844-light-focus-launcher.png) · [Sombre](captures/L-IA/working-01/390x844-dark-focus-launcher.png) |
+| Focus du lanceur desktop | [Clair](captures/L-IA/working-01/1440x900-light-focus-launcher.png) · [Sombre](captures/L-IA/working-01/1440x900-dark-focus-launcher.png) |
+| Focus de fermeture | [Clair](captures/L-IA/working-01/390x844-light-focus-close.png) · [Sombre](captures/L-IA/working-01/390x844-dark-focus-close.png) |
+| Zoom du Hero | [Clair](captures/L-IA/working-01/709x401-light-zoom200-hero.png) · [Sombre](captures/L-IA/working-01/709x401-dark-zoom200-hero.png) |
+| Zoom du chat | [Clair](captures/L-IA/working-01/709x401-light-zoom200-chat.png) · [Sombre](captures/L-IA/working-01/709x401-dark-zoom200-chat.png) |
+| Page entière mobile | [Clair](captures/L-IA/working-01/390x844-light-full.png) · [Sombre](captures/L-IA/working-01/390x844-dark-full.png) |
+| Page entière desktop | [Clair](captures/L-IA/working-01/1440x900-light-full.png) · [Sombre](captures/L-IA/working-01/1440x900-dark-full.png) |
+| Menu | [320](captures/L-IA/working-01/320x568-light-menu.png) · [390](captures/L-IA/working-01/390x844-dark-menu.png) |
+| Projects | [320](captures/L-IA/working-01/320x568-light-projects.png) · [390](captures/L-IA/working-01/390x844-dark-projects.png) · [1440](captures/L-IA/working-01/1440x900-light-projects.png) |
+
+[67 PNG](captures/L-IA/working-01/) non retouchés, 5 947 357 octets.
+Dimensions, décodage, empreintes distinctes et contenu visuel vérifiés.
+Aucun test de production, de Preview, de lecteur d’écran humain, de clavier
+IME matériel ou d’autre moteur. Ces résultats ne valent pas certification.
+
+**Validation humaine du 16 décembre 2026.** Après lecture du rapport de 05.1,
+Noureddine a validé working-01. Les quatre empreintes applicatives, le nombre
+et le volume des captures concordent avec le relevé ci-dessus. Les limites et
+statuts des contrôles restent inchangés. La revue indépendante 05.2 a ensuite
+conduit aux [corrections de 05.3](#lia-053).
+
+## LIA-053
+
+**16–17 décembre 2026 · Corrections ciblées · working-02 local.** La revue
+indépendante 05.2 a demandé des corrections après la validation humaine de
+[working-01](#l-ia). Les résultats de 05.1 restent attachés à leurs scénarios.
+
+**Validation humaine du 17 décembre 2026.** Noureddine a validé les changements
+de la conversation 05.3 et working-02 en local. Les préfixes SHA-256 des quatre
+fichiers applicatifs et le volume des 13 captures correspondent au relevé
+ci-dessous. Les résultats et limites des contrôles restent inchangés.
+
+**Clôture locale du 17 décembre 2026.** À la demande de Noureddine, L-IA
+est clôturé sur cette version sans contre-revue indépendante après 05.3.
+La clôture est documentaire. Les tests et le build de 05.3 n’ont pas été
+relancés. Le lint (T02), le clavier virtuel sur téléphone et les services
+réels restent bloqués. A03 et A06 restent à traiter dans les lots concernés.
+Aucun commit, push ou contrôle de Preview pour L-IA à cette étape.
+
+### Référence et isolation
+
+- Branche `feat/portfolio-redesign`, HEAD `68c1cf18ba4c5397a26a12f55c05f9748b9b0062`.
+  Reproduction le 16 sur le travail local de 05.1, reprise et contrôles finaux
+  le 17 après interruption. Dates UTC, fuseau de travail Africa/Casablanca.
+  Windows 10, Node 24.14.0, pnpm 10.34.5, Next 16.2.6, Playwright Python
+  1.62.0 et Chromium 151.0.7922.34 sans interface, en-US, DPR 1 hors zoom.
+- Archive sélective du HEAD hors dépôt, superposition de la page, du Header
+  et des deux fichiers du chat. SHA-256 avant → après, préfixes contrôlés
+  dans le dépôt et la copie. Page `f3ad08cb163b` et Header `516b40f9988c`
+  inchangés, TSX du chat `9971a1b385b2` → `ed3a9cde86e0`, CSS
+  `27745d698ee4` → `271918ed046c`.
+- Dépendances copiées, 2 408 jonctions internes vérifiées. Aucun fichier
+  d’environnement réel, cache Next initial, `app/chat` ni test ignoré du
+  retriever. Découverte et mocks des onze suites relus. Environnement enfant
+  limité, pnpm hors ligne depuis le cache existant, télémétrie Next désactivée,
+  garde sur les connexions TCP Node et paramètres fictifs de [P03](#p03)
+  uniquement au build. Aucun changement de configuration du projet.
+- HTML prérendu et ressources locales du build, sans serveur Next. Contextes
+  neufs, interception avant navigation, service workers du site bloqués,
+  Analytics neutralisé, refus par défaut. GET simulé, POST intercepté avec
+  refus contrôlé ou flux SSE fictif UI Message Stream v1 en boucle locale.
+  Seul autre fichier servi par le serveur de test, le PDF public pour le zoom.
+  Comparaison des sessions en mémoire, aucun identifiant consigné.
+- Origines `http://127.0.0.1:<port>/`. Avant sur 18573, 18583 et 18586,
+  après sur 18574 (reproductions), 18576 (L01), 18577 (petites hauteurs),
+  18578 (matrice), 18579 (échanges), 18580 et 18582 (clavier), 18581 (zoom),
+  18584 (rendus), 18585, 18587 et 18588 (compléments). Build supplémentaire
+  pour `http://127.0.0.1:18575/embedded` et `/initial` entre deux boutons
+  témoins. Montages uniquement dans la copie temporaire.
+
+### Reproductions et reprises
+
+Les scénarios ci-dessous ont été rejoués sur les deux versions, avec messages
+fictifs. La qualification historique par rapport au composant de HEAD vient
+du rapport 05.2. Le comparatif exécuté ici porte sur les deux états locaux.
+
+| ID | 16 décembre · working-01 | 17 décembre · working-02 |
+| --- | --- | --- |
+| LIA-R01 · CHAT-05 | Échoué. Après `start` puis `text-start`, `tool-input-start` ou `reasoning-start` puis `error`, champ vide, question toujours dans le fil. Même défaut avec un fragment d’espaces. Après réouverture et renvoi, deux questions et une réponse. | Réussi. Dans chaque cas, historique antérieur intact, brouillon restauré, question provisoire retirée et une seule question après le second POST manuel. |
+| LIA-R01 · CHAT-04 | Échoué. Après début d’outil, entrée, résultat et fin normale sans texte, le statut annonçait « Answer available. ». | Réussi. Alerte « No answer received. Please try again. », statut vide. Aucune annonce de disponibilité dans les mutations relevées avant le renvoi réussi. |
+| LIA-R02 · CHAT-02 | Échoué. Deux Maj + Tab après le premier fragment ciblent Guide A dans une ancienne réponse. Au fragment suivant, nœud détaché, focus sur le dialogue, puis Tab sur la fermeture. | Réussi. Même nœud connecté et actif après deux fragments supplémentaires et la fin. Tab atteint Guide B. Le lien déjà formé dans la réponse en cours conserve aussi le focus lors d’un ajout de texte. |
+| LIA-R03 · CHAT-06 | Échoué en simulation. À 320 px visuels, le fil disparaît. Avec le retour affiché, saisie et envoi descendent à y=344,19. | Réussi en simulation. À la même hauteur avec retour, fil de 76 px et bas des deux contrôles à y=296,78. Voir les mesures ci-dessous. |
+| LIA-R04 | Échoué. Un fragment suivi de `error` reste lisible, mais son interruption devient indiscernable après une autre question. Le message attribuait toute erreur à la connexion. | Réussi. Indication « Incomplete answer » dans la réponse et l’arbre accessible après un nouvel échange et réouverture. Alerte générique d’interruption. |
+| OBS-02 de L-IA | Échoué. Deux liens avec `href=""` pour une destination filtrée et une destination vide. | Réussi. Deux libellés simples. Seul le lien HTTPS reste interactif avec `_blank` et `noopener noreferrer`. HTML ignoré, image remplacée par son alternative, h1 Markdown ramené à h3. |
+
+Dans le SDK installé, le début de texte et le début d’outil écrivent déjà
+un assistant. D’où le choix de mémoriser le début du tour et le brouillon,
+puis de rapprocher l’identifiant de fin du SDK du dernier message rendu.
+**Essai intermédiaire échoué** avec un test sur le texte brut seul. HTML
+filtré, image sans alternative et définition de lien seule ne donnaient
+aucun texte lisible. **Reprise réussie** avec contrôle du texte du groupe
+rendu avant annonce, y compris avec la modal fermée pendant la réponse.
+Le nom accessible du groupe est séparé de son contenu. Une erreur avant
+toute partie, après un résultat d’outil ou après HTML filtré restaure
+également le brouillon. Un outil suivi de texte conserve la réponse.
+Deux fins signalées `length` puis `error` avec texte laissent deux repères
+distincts. Ceux-ci durent pendant le montage, sans persistance ajoutée.
+
+**OBS-01 de L-IA.** Les composants Markdown sont déclarés une fois.
+Le SDK remplace le tableau et conserve les références des anciens messages
+lors des mises à jour du dernier. La mémorisation par message évite de
+réinterpréter ces réponses stables. Identité DOM contrôlée, gain CPU non mesuré.
+
+### Hauteur disponible et reprise manuelle
+
+Mise en page 360 × 800, historique long, question de 1 000 caractères,
+429 simulé. Faire varier uniquement `visualViewport.height` à échelle 1,
+puis envoyer les événements de redimensionnement et de défilement.
+Relever la hauteur du fil en px CSS. Sans retour, rejoindre d’abord le bas.
+Avec « Jump to latest », remonter à 150 px avant l’envoi.
+
+| Hauteur visuelle | Sans retour avant → après | Avec retour avant → après | Hauteur finale du champ |
+| --- | ---: | ---: | ---: |
+| 400 | 50,28 → 184 | 0 → 132 | 68 |
+| 360 | 10,28 → 144 | 0 → 92 | 68 |
+| 320 | 0 → 128 | 0 → 76 | 44 |
+| 280 | Non relevé → 88 | 0 → 88 | 44 |
+| 240 | Non relevé → 48 | 0 → 48 | 44 |
+
+À 320 px avec décalage visuel de 60 px, bas du champ à 356,78 pour une
+limite de 380. Le redimensionnement complet à 360 × 320 avec retour donnait
+33,20 px de fil avant, 76 après. Vérifications aussi à 450, 520, 600 et
+800 px visuels. Le panneau détermine ses propres seuils. Les raccourcis
+disparaissent sous 32 rem de hauteur interne. Le champ compact accueille
+trois, deux ou une ligne, puis défile. Sous 18 rem, la flèche de retour
+garde son nom accessible et sa cible de 44 × 44 près de la fermeture.
+L’en-tête et la saisie restent en place, la position de 150 px est conservée.
+
+À 320, 360 et 390 px de large, émulation tactile, hauteurs 400, 360, 320,
+300, 280 et 240 px. Minimum observé de 46,8 px pour le fil à 390 × 240,
+sans excès horizontal. Deux 429 manuels, fermeture et réouverture avec
+le même brouillon, succès à la troisième action, trois POST et une question
+dans le fil. Aucun renvoi automatique. Le retour rejoint le bas et cible le fil.
+Le test avec hauteur déjà réduite avant l’envoi inclut aussi une modification
+de la question avant renvoi.
+
+**Curseur après 429.** Échec complémentaire sur les deux premières versions
+testées. Le navigateur affichait le début du brouillon avec le curseur à
+l’index 1 000. Ctrl + Fin ne déplaçait pas le curseur déjà en fin de texte.
+La reprise positionne le curseur au début d’un brouillon restauré qui déborde,
+sans le repositionner à chaque frappe. À 800, 320 et 240 px
+visuels, index 0 puis 1 000 par Ctrl + Fin, déplacement par flèche et
+suppression vérifiés. Le défilement interne atteint 766 px à 240 et 320.
+
+### Journal du 17 décembre 2026 · L-IA working-02
+
+| Contrôle | Statut | Résultat et portée |
+| --- | --- | --- |
+| GIT-01 | Réussi | Branche et HEAD inchangés, index vide. Diff suivi et indexé, ajouts et deux contrôles de blancs vérifiés. Avertissements de conversion LF vers CRLF. Page, Header, DESIGN, lockfile, `next-env.d.ts`, `tsconfig.tsbuildinfo` et les 172 anciens PNG inchangés par rapport à l’entrée en 05.3. |
+| RUN-01 | Réussi | `pnpm test`, sortie 0. Vitest 2,91 s, 11/11 suites, 74/74 tests, aucun ignoré. Couverture des outils, distincte des contrôles navigateur. |
+| RUN-02 | Réussi | `pnpm exec tsc --noEmit --incremental false`, sortie 0 après build, 7,99 s, aucun diagnostic. |
+| RUN-03 | Réussi | `pnpm build`, sortie 0, 16,16 s, 4/4 pages. Statiques `/` et `/_not-found`, dynamique `/api/chat`. Typage sauté par Next (T01). Build supplémentaire des montages temporaires réussi, 6/6. |
+| RUN-04 | Bloqué | T02 préexistant. ESLint absent du PATH, des binaires locaux et des dépendances directes, aucune configuration dédiée suivie. Lint non lancé. |
+| RUN-05 | Réussi | Aucun incident inattendu de console, d’hydratation, de ressource ou de réseau sur les reprises finales. Échecs HTTP et réseau provoqués isolés. |
+| CHAT-01 | Réussi | Deux thèmes, clic, Entrée et Espace. Fermetures par Échap, croix, clic extérieur. Focus au lanceur, brouillon conservé et défilement de page de nouveau possible. |
+| CHAT-02 et A11Y-01 | Réussi | Langue anglaise, main, navigation Main et dialogue nommé. Cible ARIA unique, état synchronisé. Focus sur saisie à vide, fermeture pendant chargement ou au toucher simulé. Test programmatique de la signature refusé sur l’accueil. Voir R02. |
+| CHAT-03 | Réussi | Même session en mémoire entre stockage de l’onglet, GET et POST. Deux envois, fermeture pendant le flux, recharge du même onglet, deux documents, deux GET, deux POST. Quatre messages simulés restaurés sans duplication. |
+| CHAT-04 | Réussi | Deux exemples sans envoi. Vide et espaces refusés, 1 001 caractères réduits à 1 000. Maj + Entrée, composition synthétique et code 229 vérifiés. Entrée et bouton, corps limité à `sessionId` et `question`. Lecture seule pendant le flux, soumission forcée et Entrée supplémentaires sans POST. Gras avant la fin, liste, lien et code rendus. |
+| CHAT-05 | Réussi | GET 503 puis envoi possible, POST 400 et 429, coupure simulée avant réponse. Quatre alertes distinctes. Brouillon restitué avec ses espaces périphériques, POST toujours normalisé. Reprises R01, R03 et R04 ci-dessus. |
+| CHAT-06 · client | Réussi | Modal, ouverture initiale et variante intégrée dans les deux thèmes. En intégré, trois Tab entre témoins et trois Maj + Tab au retour, sans dialogue. Erreur d’outil puis envoi réussi. Long historique en bas, position préservée après réouverture à 500 px et en cours de flux à 150 px. Après retour volontaire, sept relevés à 450 ms, distance au bas nulle par thème. |
+| RESP-01 et VIS-01 · L-IA | Réussi | Huit formats dans les deux thèmes et 41 largeurs de 319 à 1 680 px pour les seuils du lanceur. Balayage par pas de 40 px jusqu’au Footer, centre du lanceur accessible. Aucune largeur excédentaire du fil mesurée. |
+| A11Y-02 · L-IA | Réussi | Contrastes calculés sur fonds rendus selon P03. En clair et sombre, respectivement 14,55 et 16,50 pour texte de saisie et croix, 5,88 et 9,33 pour le repère de réponse interrompue, 6,66 et 9,49 pour l’alerte, 5,16 et 8,80 pour le focus du champ. |
+| A11Y-03 | Réussi | h1 net, transitions du panneau de 150 ms à 0, défilement de smooth à auto avec réduction. Bascule de thème vérifiée. |
+| A11Y-04 · L-IA | Réussi | Zoom réel à 200 % par `chrome.tabs.setZoom` dans deux profils éphémères. `getZoom` et CDP confirment 709 × 401 CSS à DPR 2 depuis 1 418 × 802. Menu, Contact, PDF local identique par SHA-256, échange, Échap et restitution. Cibles principales ≥ 44 × 44 dans la matrice. |
+| RESP-01 et A11Y-02 · page | Échoué | A03 et A06 préexistantes. Contact seul en excès de largeur à 320 (358 / 320). Organisme de certification à 2,68 en clair, 8,35 en sombre. Hors correctifs. |
+| CHAT-06 · clavier virtuel sur téléphone | Bloqué | Aucun téléphone disponible. Le changement de hauteur visuelle et le toucher sont simulés. |
+| CHAT-03 à CHAT-05 · services | Bloqué | Hors autorisation. Aucune conclusion sur persistance, idempotence serveur, outils, modèle ou quotas réels. |
+| Autres contextes | Non exécuté | Lecteur d’écran humain, IME matériel, autres moteurs, Preview, production et profilage CPU. Ces contrôles locaux ne constituent pas une certification. |
+
+**Clavier et observation OBS-03 de L-IA.** À 320, 390 et 1 440 dans chaque
+thème, 32, 32 et 37 arrêts par sens, aucun contrôle fermé atteint. Ouvert,
+treize Tab puis treize Maj + Tab restent confinés après stabilisation.
+Un premier test instantané a échoué lors du bouclage. L’instrumentation
+des événements a isolé le relais interne `data-base-ui-focus-guard`.
+À 85 ms, le contrôle actif est dans le dialogue à chaque étape. En revanche,
+dans le montage temporaire initialement ouvert **sans** ancêtre `main`,
+un appel programmatique peut cibler le témoin extérieur dans les deux thèmes.
+Limite reproduite hors de la structure de l’accueil, laissée en observation.
+
+**Instrumentation.** Au premier essai hors ligne, Corepack ne trouvait pas
+le cache depuis le profil vierge. Reprise avec le cache local existant.
+Après une erreur d’affichage Unicode du banc de test, build relancé en UTF-8.
+Les premiers relevés de contraste ont déclenché des avertissements du canvas
+de mesure. Les reprises avec `willReadFrequently` ne les reproduisent plus.
+Le statut observé pendant une réponse lisible passe de « Sending question… »
+à « Writing answer… » puis « Answer available. ». Les fragments restent hors
+de la région dynamique. Ce relevé porte sur le DOM.
+
+**L01 et L01-R01 · Réussi.** Les 16 premiers écrans fermés sont identiques
+en RGB à working-01 de L-IA. CTA projets à y=434,41 au bord inférieur à 320.
+Pour l’accueil du chat ouvert par Entrée, comparaison directe des deux builds
+à 320, 390, 768 et 1 440 dans chaque thème. Géométrie identique, 57 à 95 pixels
+différents par écran, écart maximal de 6 sur 255 par composante, sans changement
+de composition perceptible. À 320 clair, 390 sombre et 1 440 clair, six ancres
+par clic, Entrée et accès direct à froid, écart maximal de 0,47 px au Header.
+Work garde le focus à 767 → 768 → 767 puis Échap le rend au menu.
+
+[Protocole L01.1](#l011) rejoué à 390 sombre et 1 440 clair. Deux témoins,
+14/14 activations réussies, deux parcours supplémentaires avec `?qa=1`.
+Un document, origine temporelle inchangée, un GET, aucun POST par parcours.
+Brouillon conservé, retour à `/` et y=0, menu fermé et signature ciblée.
+Précédent retrouve Projects à y=6 500 et 3 436, Suivant revient en haut.
+Paramètres internes du routeur non instrumentés.
+
+### Preuves de L-IA working-02
+
+[13 PNG](captures/L-IA/working-02/), 301 195 octets. Les cinq fichiers
+`before-` proviennent de la reproduction locale de working-01. Les huit
+autres concordent par SHA-256 avec les rendus du build final. Décodage,
+dimensions, empreintes distinctes et revue visuelle contrôlés. Les noms
+`vv` indiquent la hauteur de la zone capturée directement dans la fenêtre
+360 × 800. Les vues de focus complètent les mesures du nœud actif.
+
+| Situation | Avant | Après |
+| --- | --- | --- |
+| Erreur après début d’outil | [Question dans le fil](captures/L-IA/working-02/before-360x800-light-tool-error.png) | [Brouillon restauré](captures/L-IA/working-02/360x800-light-tool-error.png) |
+| Lien pendant le flux | [Focus sur le dialogue](captures/L-IA/working-02/before-390x844-dark-focus.png) | [Guide A ciblé](captures/L-IA/working-02/390x844-dark-focus.png) |
+| 429 et retour, hauteur visuelle 400 | [Fil à zéro](captures/L-IA/working-02/before-360x800-light-vv400-429.png) | [Fil et champ](captures/L-IA/working-02/360x800-light-vv400-429.png) |
+| 429 et retour, hauteur visuelle 320 | [Envoi coupé](captures/L-IA/working-02/before-360x800-light-vv320-429.png) | [Clair](captures/L-IA/working-02/360x800-light-vv320-429.png) · [Sombre](captures/L-IA/working-02/360x800-dark-vv320-429.png) |
+| Hauteur visuelle 240 | — | [Retour compact](captures/L-IA/working-02/360x800-dark-vv240-429.png) |
+| Réponse interrompue après un autre échange | [Sans repère](captures/L-IA/working-02/before-360x800-light-partial.png) | [Clair](captures/L-IA/working-02/360x800-light-partial.png) · [Autre échange en sombre](captures/L-IA/working-02/390x844-dark-partial.png) |
+
+## L02
+
+**17 décembre 2026 · Selected Work · working-01 local.** Sur
+`feat/portfolio-redesign`, base `68c1cf18ba4c5397a26a12f55c05f9748b9b0062`
+avec [L-IA working-02](#lia-053) non versionné. Le périmètre applicatif
+de L02 couvre la page, Projects et les quatre liens rapides du Footer.
+
+### WORK-02 · Contenu et sources
+
+Le 17 décembre, Noureddine a choisi ReKrute en premier pour compléter
+l’assistant déjà visible dans le Hero, puis le portfolio IA, Java et le
+suivi sportif. Il confirme la réalisation des quatre projets et le statut
+prévu de dbt. Le schéma des étapes de ReKrute est une liste HTML originale.
+Pas de capture de produit tiers, de démo ajoutée ni de chiffre de performance.
+Les quatre URL existantes ont répondu HTTP 200 sans authentification.
+
+| Cas | Éléments vérifiés et limites |
+| --- | --- |
+| [ReKrute](https://github.com/noureddineFatimi/Rekrute-data-platform) | Arborescence `cff63c8`, DAG `rekrute_scraping.py` et services de collecte et de validation/chargement. Le schéma sépare la chaîne actuelle de la transformation dbt prévue. |
+| [Portfolio IA](https://github.com/noureddineFatimi/noureddineFatimi.github.io) | [Contrat local](#contrat-du-chat-à-préserver), historique de l’onglet et envoi limité à la question et à l’identifiant. Aucune requête au service réel. |
+| [Application Java](https://github.com/noureddineFatimi/Job-Listing-Management-Application) | Arborescence `483e776`, vues de recherche, graphiques et prédiction dans `src/main/java`. |
+| [Suivi sportif](https://github.com/noureddineFatimi/Football-Tracker) | Arborescence `9d56d94`, détection et trajectoire dans `code/detect_with_trajectory.py`. |
+
+Les arborescences publiques consultées via GitHub complètent les descriptions
+confirmées par l’auteur. Les trois projets externes n’ont pas été exécutés.
+L’ordre et le rôle sont confirmés. La formulation anglaise et le rendu
+restent à valider avant clôture.
+
+### WORK-01 · Mesures comparées
+
+Au sommet, polices et images chargées, mesurer le haut de la section
+`#projects` et de son premier h3 en px CSS. Comparer les deux builds locaux
+et la référence P03. L’unité « écrans » correspond à la position de la
+section divisée par la hauteur de la fenêtre, sans déduction du Header.
+
+| Fenêtre | Écrans P03 → L02 | Section L-IA → L02 | Titre ReKrute L-IA → L02 |
+| --- | ---: | ---: | ---: |
+| 320 × 568 | 12,37 → 1,77 | 7 073 → 1 005,5 | 7 422 → 1 114,5 |
+| 360 × 740 | 9,08 → 1,34 | 6 808 → 990,5 | 7 117 → 1 099,5 |
+| 360 × 800 | 8,40 → 1,24 | 6 808 → 990,5 | 7 117 → 1 099,5 |
+| 390 × 844 | 7,55 → 1,18 | 6 560,2 → 997,4 | 6 869,2 → 1 106,4 |
+| 768 × 1024 | 4,35 → 1,07 | 4 904,8 → 1 094,5 | 5 157,8 → 1 239,5 |
+| 1024 × 768 | 4,61 → 0,97 | 3 553,8 → 742,8 | 3 806,8 → 922,9 |
+| 1440 × 900 | 3,85 → 0,83 | 3 508,3 → 742,8 | 3 761,3 → 922,9 |
+| 1920 × 1080 | 3,21 → 0,69 | 3 508,3 → 742,8 | 3 761,3 → 922,9 |
+
+Le schéma du Hero reste empilé sous 1 024 px. À 390, l’accès direct
+« View selected work » permet de voir le premier cas et son lien sans autre
+défilement. À 320, il faut encore défiler pour parcourir toutes les étapes.
+À 1 440, le titre de la section apparaît au premier écran et le nom du
+projet juste en dessous. La hauteur de Skills est inchangée, notamment
+2 220 px à 390. Son traitement reste prévu en L04.
+
+### Contrôles locaux de L02
+
+Windows, 17 décembre 2026, Africa/Casablanca. Archive Git dans un dossier
+temporaire, dépendances locales copiées. Premier chemin trop long pour
+Windows, reprise dans un dossier plus court. Superposition des sources de
+L-IA puis de L02. Pas de fichier d’environnement réel, de route locale
+`app/chat` ou de test ignoré du retriever. Garde TCP Node, pnpm hors ligne,
+paramètres fictifs de P03 au build. HTML prérendu et client hydraté sur
+`http://127.0.0.1`, ports 18620 à 18623, 18554 et 18555. Interception avant
+navigation, refus par défaut, Analytics neutralisé, GET et POST chat simulés.
+Chromium 151.0.7922.34, Playwright 1.62.0, DPR 1 hors zoom.
+
+| Critère | État | Vérification |
+| --- | --- | --- |
+| GIT-01 | Réussi | Index vide, HEAD stable, contrôles de blancs sans erreur, avertissements LF vers CRLF. SHA-256 locaux et copie concordants pour Page `f760739ca7fb`, Projects `ddc32a897660`, Footer `e0e0346d602a`. Header et chat conformes à 05.3. |
+| RUN-01 | Réussi | `pnpm test`, 11 suites et 74 tests réussis, sortie 0. Suites d’outils, distinctes des essais UI. |
+| RUN-02 | Réussi | `pnpm exec tsc --noEmit --incremental false`, sortie 0, 14,32 s. |
+| RUN-03 | Réussi | `pnpm build`, Next 16.2.6, 17,59 s, 4/4 pages, sortie 0. Typage séparé (T01). |
+| RUN-04 | Bloqué | T02. ESLint et sa configuration absents. |
+| RUN-05 | Réussi | Aucun incident inattendu de console ou d’hydratation, deux refus 429 simulés intentionnels. |
+| WORK-01 | Réussi | Ordre du DOM conforme, un h1, quatre h3 dans la section, mesures identiques dans les deux thèmes. Six ancres par clic, Entrée et ouverture directe à 320, 390 et 1 440. Quatre liens rapides également testés. |
+| WORK-02 | Réussi sur le périmètre confirmé | Quatre articles dans l’ordre choisi, URL inchangées, noms de liens distincts. Mention de dbt au futur hors des étapes actuelles. Texte final soumis à relecture. |
+| RESP-01 et VIS-01 | Réussi pour L02 | Huit formats dans les deux thèmes, 24 largeurs de 320 à 1 920 pour la section et le lanceur. Aucun excès horizontal de la section. Après revue, phrase dbt simplifiée et derniers liens alignés au large. Contrôles rejoués. |
+| A11Y-01 et A11Y-02 | Réussi pour L02 | Arbre accessible de la section, Tab et Maj + Tab à 320, 390, 768 et 1 440. Liens visibles, hauteur ≥ 44 px. Contraste minimal du texte 5,06 en clair et 7,49 en sombre, focus 5,16 et 8,80. |
+| A11Y-03 et A11Y-04 | Réussi pour L02 | Défilement normal et réduit, changement de thème. Zoom Chromium à 200 %, 709 × 401 CSS, DPR 2. Quatre liens au clavier, menu, téléchargement local du CV vérifié par empreinte, échange fictif et fermeture dans les deux thèmes. |
+| L01-R01 et chat | Réussi sur les parcours rejoués | Signature, Précédent et Suivant, brouillon préservé, un seul GET par document. Bascule du menu, redimensionnement, restitution du focus, 429 et renvoi manuel avec réponse simulée. |
+| RESP-01 et A11Y-02 hors L02 | Échoué | A03, Contact à 358 px pour 320 disponibles. A06, texte accentué à 2,68 en clair dans Experience et Certifications. À reprendre en L05, L03 et L04 respectivement. |
+
+Pas de test sur téléphone physique, avec lecteur d’écran humain, autres
+moteurs, services réels, Preview ou production. Pas de nouvelle vérification
+exhaustive des variantes du chat.
+
+### Preuves de L02
+
+[30 PNG de working-01](captures/L02/working-01/), 2 309 899 octets, décodage
+et dimensions vérifiés, 30 empreintes distinctes. Les vues « before »
+montrent la version locale antérieure après le même clic dans le Hero.
+
+| Format | Avant | Après | Section entière |
+| --- | --- | --- | --- |
+| 390 clair | [Avant](captures/L02/working-01/390x844-light-before.png) | [Après](captures/L02/working-01/390x844-light-work.png) | [Quatre cas](captures/L02/working-01/390x844-light-section.png) |
+| 390 sombre | [Avant](captures/L02/working-01/390x844-dark-before.png) | [Après](captures/L02/working-01/390x844-dark-work.png) | [Quatre cas](captures/L02/working-01/390x844-dark-section.png) |
+| 1440 clair | [Avant](captures/L02/working-01/1440x900-light-before.png) | [Après](captures/L02/working-01/1440x900-light-work.png) | [Quatre cas](captures/L02/working-01/1440x900-light-section.png) |
+| 1440 sombre | [Avant](captures/L02/working-01/1440x900-dark-before.png) | [Après](captures/L02/working-01/1440x900-dark-work.png) | [Quatre cas](captures/L02/working-01/1440x900-dark-section.png) |

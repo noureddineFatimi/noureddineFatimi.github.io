@@ -1,11 +1,16 @@
 # Plan de refonte et suivi des décisions
 
-**Point de reprise au 16 décembre 2026** — **L01 clôturé, Conversation 05 — L-IA ouverte.**
+**Point de reprise au 17 décembre 2026** — **L01 et L-IA clôturés, L02 ouvert.**
 Après la revue indépendante 04.3, Noureddine a validé [working-02](QA.md#l011).
 La version applicative `68341d1` est poussée sur `feat/portfolio-redesign`.
 [Preview de L01](QA.md#preview-de-l01) déployée, rendu protégé par SSO.
-Les décisions de [DESIGN](DESIGN.md) portent sur le Header et le Hero.
-Prochaine intervention sur le chat, sans fusion sur `main`.
+Les décisions de [DESIGN](DESIGN.md) couvrent aussi D1 à D3 pour le chat.
+Noureddine a validé [working-01](QA.md#l-ia) en Conversation 05.1.
+Le 17 décembre, il a validé les corrections de 05.3 et la version locale
+[working-02](QA.md#lia-053), puis demandé la clôture de L-IA sans attendre
+la contre-revue. Les changements restent locaux. L02 reprend cette version
+du chat et le parcours validé dans le BRIEF. E03 et E04 sont arbitrés pour
+les quatre études de cas sans visuel externe. Rendu et textes à valider.
 
 [AGENTS](../../AGENTS.md) définit le cycle de travail. [BRIEF](BRIEF.md) cadre
 le produit, [DESIGN](DESIGN.md) l’interface et [QA](QA.md) les preuves.
@@ -34,7 +39,7 @@ est bloqué, ne pas conclure à l’absence de régression sur ce point.
   ouvert, conserver le téléchargement existant et différer les nouveaux accès.
 - **L-IA** — A04 et A08 à A10 reproduites. Inclure l’alerte d’historique
   hors de la zone visible, le dernier message long et la reprise après 429
-  dans la revue. Garder L06 fermé en attendant L-IA et E07.
+  dans les contrôles de non-régression. Garder L06 fermé en attendant E07.
 - **L02 et L04** — A01 reproduite. Comparer séparément la position des projets
   et la hauteur des compétences. Revoir avec L03 les liens « Code » répétés
   dans les projets et les expériences. **L05** — A03 partielle, distinguer dépassement
@@ -53,8 +58,8 @@ Chaque lot fournit aussi un relevé QA et une mise à jour du présent plan.
 | ID | Dépendances | État | Critères propres dans [QA](QA.md) |
 | --- | --- | --- | --- |
 | L01 | P03 et E02 validées | Working-02 validé et lot clôturé le 16 décembre 2026, `68341d1` | [UI-01 à UI-04 et L01-R01](QA.md#l011) |
-| L-IA | L01 pour les tokens, référence chat de P03 | Ouvert le 16 décembre 2026, cadrage de la Conversation 05 | CHAT-01, CHAT-02, CHAT-03, CHAT-04, CHAT-05, CHAT-06 |
-| L02 | L01 et E03, E04 pour les cas présentés | À faire | WORK-01, WORK-02 |
+| L-IA | L01 pour les tokens, référence chat de P03 | Working-02 validé et lot clôturé en local le 17 décembre 2026 | [CHAT-01 à CHAT-06 et limites](QA.md#lia-053) |
+| L02 | L01 et E03, E04 pour les cas présentés | Ouvert, working-01 local à valider | [WORK-01 et WORK-02](QA.md#l02) |
 | L03 | L02 pour l’ordre, E01 et E05 pour les faits | À faire | EXP-01 |
 | L04 | L02 pour les renvois, E06 pour les justificatifs | À faire | EXPERT-01, CERT-01 |
 | L05 | L01, E01 pour toute évolution du CV, coordination avec L-IA | À faire | CONTACT-01, FOOT-01 |
@@ -134,11 +139,45 @@ Location en L05, OBS-02 au prochain contrôle de navigation et OBS-03 avec T03.
 
 ### L-IA — Interface et accessibilité du chat
 
-**Conversation 05 — L-IA.** Ouverture autorisée par Noureddine après validation
-de working-02. Relever le HEAD de reprise et comparer les sources à `68341d1`.
-L’implémentation du chat reste à faire. Commencer par confronter les
-[défauts de P03](QA.md#p03) au [contrat du chat](QA.md#contrat-du-chat-à-préserver)
-et aux [preuves de L01.1](QA.md#l011).
+**Conversations 05 et 05.1 · 16 décembre 2026.** Après l’audit, Noureddine
+a validé la direction A enrichie du Markdown de B, le lanceur unique adaptatif
+et la reprise manuelle après limitation. L’autorisation couvre l’intégration
+minimale au Header. La base `68c1cf1` conserve les sources de `68341d1`.
+
+| Étape | Avancement local |
+| --- | --- |
+| L-IA.1 | Dialog Base UI, portail hors du contenu inerte, titre, focus, relation stable. A09 et A10 vérifiées en local. |
+| L-IA.2 | Une instance passée au Header par la page. A04 non reproduite dans les parcours rejoués. Signature et bascule du menu conservées. |
+| L-IA.3 | Panneau latéral, accueil et exemples, Markdown, variantes et thèmes dans un module CSS local. A08 non reproduite. |
+| L-IA.4 | Historique, brouillon, flux, alertes, reprise explicite avec le SDK et position de lecture. Aucun changement serveur. |
+| L-IA.5 | [Journal et limites](QA.md#l-ia). Transport simulé, variante intégrée en contexte temporaire, clavier virtuel réel et T02 bloqués. |
+| L-IA.6 | [Rendus working-01](captures/L-IA/working-01/) validés par Noureddine en 05.1. La revue 05.2 maintient D1, D2 et D3 et demande trois corrections. |
+| L-IA.7 | Noureddine a validé les [corrections de 05.3](QA.md#lia-053) et [working-02](captures/L-IA/working-02/) en local le 17 décembre 2026, puis autorisé la clôture. |
+
+**Reprise de la revue 05.2.** Les identifiants OBS de ce passage sont propres
+à L-IA. Les observations de la revue 04.3 restent distinctes.
+
+- **LIA-R01 et LIA-R04** — Restaurer un tour sans réponse lisible, même
+  après un outil. Conserver et signaler localement les fragments interrompus.
+  Le contrat GET documenté ne prévoit aucun indicateur de réponse partielle.
+- **LIA-R02, OBS-01 et OBS-02** — Stabiliser les liens Markdown, mémoriser
+  les messages inchangés et garder le libellé seul après filtrage d’une URL vide.
+- **LIA-R03** — Adapter le contenu du panneau à la hauteur disponible.
+  Confirmer le clavier virtuel sur appareil physique dès qu’il sera accessible.
+- **OBS-03** — Conserver l’hypothèse du lanceur dans `main` et du portail
+  en dehors. Réexaminer le focus programmatique en cas d’autre intégration.
+
+**Clôture locale du 17 décembre 2026.** Les [contrôles de 05.3](QA.md#lia-053)
+couvrent le focus des liens pendant le flux, les fins sans texte, les réponses
+partielles, la reprise après 429 en hauteur réduite et L01-R01. La contre-revue
+indépendante proposée après ces corrections n’a pas eu lieu.
+
+Conserver A03 pour L05 et A06 pour les sections concernées. Revoir la
+proximité du focus avec le Header dans Projects et Certifications lors de
+leurs lots. OBS-02 rejouée côté navigateur, état interne du routeur non
+instrumenté. Aucun autre lot ouvert. E07 reste en attente.
+
+**Cadrage initial de la Conversation 05.**
 
 1. Cartographier le lanceur, le panneau fermé, l’accueil, l’historique, la
    saisie, le flux et les erreurs. Vérifier A04, A08 à A10, la fin des messages
@@ -162,6 +201,24 @@ et aux [preuves de L01.1](QA.md#l011).
   et d’accessibilité avant L06. Des tests externes bloqués restent signalés.
 
 ### L02 — Ordre de lecture et Selected Work
+
+**17 décembre 2026 · Décisions de Noureddine.** Le portfolio est consultable
+directement et le Hero présente déjà son assistant. Pour montrer une autre
+facette du travail dès la première étude, Noureddine a choisi ReKrute en tête,
+puis le portfolio IA, Java et le suivi sportif. Il confirme avoir réalisé les
+quatre projets décrits. Les transformations dbt restent prévues pour ReKrute.
+
+- **WORK-01.** Après le Hero, afficher Projects, Experience, Skills, puis
+  Certifications et Contact. Aligner les quatre liens rapides du Footer sur
+  cet ordre. Conserver la priorité de Work dans le Header validé en L01.
+- **WORK-02.** Développer le parcours d’une offre, puis expliquer la reprise
+  d’une conversation dans le même onglet. Les deux cas plus courts portent sur
+  l’analyse d’annonces et la trajectoire du ballon. Garder les quatre liens
+  GitHub. Les textes et le schéma HTML original ne nécessitent ni captures
+  externes ni nouvelles démos. Voir [contrôles et limites](QA.md#l02).
+- **Suivi hors L02.** A06 mesurée sur les entreprises dans Experience et
+  les organismes dans Certifications, à reprendre en L03 et L04. A03
+  dans Contact reste affectée à L05.
 
 - **Livrer** l’ordre cible du BRIEF, les quatre mini études de cas et leurs liens.
   Mesurer la position du premier projet. Documenter le choix du premier cas,
@@ -264,8 +321,8 @@ de P02. Les contrôles locaux de P03 ne préjugent pas du résultat de la CI.
 | --- | --- | --- |
 | E01 | Choisir la source professionnelle, confirmer le PDF public et traiter séparément tout besoin de synchronisation avec l’index. | L01, L03, L05 |
 | E02 | Validé pour le Hero et les métadonnées en Conversation 04. Harmonisation de Contact et Footer et arbitrage des mentions d’opportunités ou de disponibilité encore ouverts. | L01, L05 |
-| E03 | Justifier l’ordre et la visibilité des projets. Comparer le portfolio comme preuve directement accessible et ReKrute comme exemple complémentaire après le hero. | L02 |
-| E04 | Confirmer rôle, état, droits, liens, visuels et démos de chaque projet, notamment dbt planifié pour ReKrute. | L02 |
+| E03 | Validé le 17 décembre 2026. ReKrute en avant, puis portfolio IA, Java et suivi sportif. | L02 |
+| E04 | Le 17 décembre 2026, Noureddine confirme ses contributions aux quatre projets et dbt prévu. Liens existants, sans nouvelle démo ni reprise de média tiers. Toute diffusion d’autres visuels reste à autoriser. | L02 |
 | E05 | Confirmer périodes, mention « Current Position » chez VTC France, travaux livrés ou en cours, confidentialité et liens professionnels. | L03 |
 | E06 | Vérifier domaines, attestations et organismes. Deux valeurs actuelles « Professional Certification » ne nomment pas un émetteur. | L04 |
 | E07 | Décider de promouvoir le chat uniquement après validation fonctionnelle et accessible de L-IA. | L06 |
@@ -289,3 +346,10 @@ vérification du déploiement.
 | 2026-12-16 | L01 · validation | Revue indépendante 04.3 puis validation explicite de working-02 par Noureddine. Clôture 04.4, [référence graphique](DESIGN.md) et [contrôles](QA.md#validation-de-l01). | Versionnement et push de L01 autorisés sur la branche de refonte. Contrôler la Preview puis ouvrir L-IA. |
 | 2026-12-16 | L01 · clôture | Commit applicatif `68341d1` poussé, SHA distant confirmé. [Preview](QA.md#preview-de-l01) réussie, accès anonyme redirigé vers Vercel SSO. | Rendu distant à reprendre avec accès autorisé et interception préalable. L01 clôturé sur la validation locale. |
 | 2026-12-16 | L-IA · ouverture | Conversation 05 ouverte dans le plan à la demande de Noureddine. | Cadrage du chat et critères CHAT-01 à CHAT-06. Aucune modification du chat à cette étape. L06 reste fermé. |
+| 2026-12-16 | L-IA · 05.1 | D1, D2 et D3 validées par Noureddine. [Implémentation et QA locales](QA.md#l-ia) sur `68c1cf1`. | Vérifier le diff, le confinement et les reprises sur flux fictif. Attendre la validation humaine de working-01. Lot ouvert. |
+| 2026-12-16 | L-IA · validation locale 05.1 | Après lecture du rapport, Noureddine valide working-01. | Revue indépendante proposée en 05.2. Clôture, commit et push restent en attente d’autorisation. |
+| 2026-12-16 | L-IA · revue 05.2 | Avis indépendant « CHANGES REQUESTED » sur working-01. | Trois P2, un P3 et trois observations. La validation graphique reste acquise. |
+| 2026-12-17 | L-IA · 05.3 | Reproduction sur les sources locales de 05.1 et [corrections ciblées](QA.md#lia-053) sur la même base `68c1cf1`. | Working-02 local à examiner. L-IA reste ouvert, sans autorisation de versionnement ni de publication. |
+| 2026-12-17 | L-IA · validation locale après 05.3 | Noureddine valide les changements de 05.3 et [working-02](QA.md#lia-053). | Contre-revue à venir. Clôture, commit et push en attente d’autorisation. |
+| 2026-12-17 | L-IA · clôture | Noureddine demande la clôture immédiate sur la base de working-02 validé. | Lot clôturé en local sans contre-revue supplémentaire. Commit et push non autorisés à ce stade. E07 reste en attente. |
+| 2026-12-17 | L02 · ouverture | Passage au lot suivant demandé par Noureddine. Arbitrages E03 et E04, [version locale working-01](QA.md#l02) sur L-IA working-02. | Revue humaine des textes anglais et des rendus attendue. |

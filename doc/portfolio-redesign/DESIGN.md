@@ -44,8 +44,56 @@ Palette retenue dans `.portfolio-intro` pour le Header et le Hero.
 
 Les deux passes ci-dessous conservent les propositions de P02. Pour L01,
 la référence ci-dessus prévaut sur les exemples de textes, polices, tailles,
-couleurs et accès CV. La généralisation aux autres sections et la conception
-du chat restent à vérifier dans leurs lots respectifs.
+couleurs et accès CV. La généralisation aux autres sections reste à vérifier.
+
+## L-IA — Conversation panel
+
+**16 décembre 2026 · Conversations 05 et 05.1.** Noureddine a validé D1,
+D2 et D3 pour l’implémentation, puis les [rendus locaux working-01](QA.md#l-ia)
+en Conversation 05.1. Ces choix priment sur les hypothèses de P02.
+
+**D1 · Lecture.** Direction A, avec la typographie et le Markdown de B.
+Le panneau de droite laisse le portfolio en arrière-plan. Sur téléphone,
+un mince pourtour conserve la possibilité de fermer par clic extérieur.
+Seul le fil défile entre le titre et la saisie. Les réponses s’alignent à
+gauche sur la surface neutre. Les questions se détachent à droite sur pétrole.
+
+```text
+Ordinateur                          Téléphone
+signature      navigation           signature    menu   Ask AI
+                  +--------------+  +------------------------+
+                  | assistant  × |  | assistant            × |
+                  | accueil      |  |              question  |
+                  | GitHub       |  | réponse, liste, lien   |
+                  | expérience   |  | code                   |
+                  |              |  | Jump to latest si loin |
+                  | état, saisie |  | état, saisie, envoi    |
+                  +--------------+  +------------------------+
+```
+
+- Reprendre la table L01 via `.portfolio-intro`, y compris dans le portail.
+  Surface principale blanche `#FFFFFF` ou `#101A24`. Erreurs `#A32C32` ou
+  `#FFA7A7`, toujours accompagnées de texte. Aucun changement à la racine.
+- Police système, corps et saisie de 1 rem, interlignes de 25 et 24 px à
+  taille normale. Titres Markdown subordonnés au dialogue, code monospace
+  et liens soulignés sécables. Largeur maximale 29 rem, soit 464 px.
+  Transition de 150 ms supprimée en mouvement réduit.
+- Le titre évoque le travail de Noureddine. Les deux exemples reprennent
+  GitBranch et FileText du schéma. Ils préremplissent la saisie et lui
+  donnent le focus. Seul le visiteur envoie la question.
+
+**D2 · Accès.** Un bouton MessageCircleQuestionMark après la navigation.
+Le Header lui réserve une place jusqu’à 80 rem exclus. Au-delà, la colonne
+utile de 68 rem laisse la place de flotter à droite. Icône seule sous
+22 rem, de 48 à moins de 55 rem et de 80 à moins de 88 rem. Ailleurs,
+afficher « Ask AI ». Le même élément garde le focus lors des bascules.
+Le Hero reste descriptif.
+
+**D3 · Reprise.** Afficher le refus près du champ, indépendamment de la
+position de lecture. Réinsérer la question sans réponse dans la saisie.
+Après un 429, laisser le visiteur décider quand modifier ou renvoyer sa
+question. Aucun compte à rebours ni envoi spontané. Conserver les réponses
+partielles. Le retour au dernier message reste volontaire après une remontée.
 
 ## Première passe du skill frontend-design
 

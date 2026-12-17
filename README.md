@@ -93,6 +93,8 @@ pnpm dev
 | `LLM_MODEL` | Chat model name passed to the LangChain agent |
 | `LLM_API_KEY` | API key for the model provider |
 | `LLM_BASE_URL` | Provider base URL (OpenAI-compatible endpoint) |
+| `LLM_PROVIDER` | Set to `OLLAMA` to enable the optional local fallback below |
+| `OLLAMA_LOCAL_FALLBACK_MODEL` | Optional development-only model, e.g. `qwen2.5:1.5b`. If Ollama Cloud returns HTTP 402, the agent retries through Ollama at `127.0.0.1:11434` and uses keyword matches from the PDF in `doc/` for CV questions. Run `ollama serve` with the model installed. Leave unset to disable. |
 | `UPSTASH_REDIS_REST_URL` | Upstash Redis REST endpoint |
 | `UPSTASH_REDIS_REST_TOKEN` | Upstash Redis REST token |
 | `SESSION_TTL` | Conversation history expiry, in seconds |

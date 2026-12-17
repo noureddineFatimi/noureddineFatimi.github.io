@@ -14,7 +14,6 @@ export async function getRetrieverTool() {
   const pc = new Pinecone({ apiKey: pineconeApiKey });
   const index = pc.index({ name: pineconeIndexName });
 
-  console.log(" Initialisation du modèle d'Embeddings OpenAI...");
   const embeddings = new OpenAIEmbeddings({
     configuration: {
       baseURL: embeddingModelParameters.baseUrl,

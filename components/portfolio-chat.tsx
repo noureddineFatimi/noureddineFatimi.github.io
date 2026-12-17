@@ -55,7 +55,10 @@ export function PortfolioChat({ variant = 'modal', initialOpen = false }: Portfo
   const { messages, setMessages, sendMessage, status, error } = useChat({ id: sessionId || 'portfolio-chat', transport })
   const isStreaming = status === 'submitted' || status === 'streaming'
   const rateLimited = error?.message === 'Rate limit'
-  const errorInRequest = error?.message === "Request error"
+  const errorMessage = rateLimited ? 'Too many requests. Please try again later.'
+    : error?.message === 'Request error' ? 'Check your question and try again.'
+    : error?.message === 'Assistant unavailable' ? 'The assistant is temporarily unavailable. Please try again later.'
+    : 'An error occurred. Please try again.'
 
   useEffect(() => {
     if (!sessionId) return
@@ -131,17 +134,23 @@ export function PortfolioChat({ variant = 'modal', initialOpen = false }: Portfo
           Ask me about my projects, experience, or skills.
         </div> 
         : 
-        messages.map((message) => 
-        <div key={message.id} className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-          <div className={`max-w-[85%] whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2.5 text-[0.8125rem] leading-5 ${message.role === 'user' ? 'rounded-br-sm bg-primary text-white' : 'rounded-bl-sm bg-secondary text-secondary-foreground'}`}>
-            <ReactMarkdown>{messageText(message) || (isStreaming && message.role === 'assistant' ? '...' : '')}</ReactMarkdown>
-          </div>
-        </div>)}
+        messages.map((message, index) => {
+          const text = messageText(message)
+          const pending = isStreaming && index === messages.length - 1
+          if (message.role === 'assistant' && !text.trim() && !pending) return null
+          return (
+            <div key={message.id} className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+              <div className={`max-w-[85%] whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2.5 text-[0.8125rem] leading-5 ${message.role === 'user' ? 'rounded-br-sm bg-primary text-white' : 'rounded-bl-sm bg-secondary text-secondary-foreground'}`}>
+                <ReactMarkdown>{text || '...'}</ReactMarkdown>
+              </div>
+            </div>
+          )
+        })}
         {historyError && 
         <p role="alert" className="text-sm text-destructive">{historyError}</p>
         }
         {error && 
-        <p role="alert" className="text-sm text-destructive">{rateLimited ? 'Too many requests. Please try again later.' : errorInRequest ? "Error during sending question. Please try again." : 'An error occurred. Please try again.'}</p>
+        <p role="alert" className="text-sm text-destructive">{errorMessage}</p>
         }
       </div>
       <form onSubmit={handleSubmit} className="border-t border-border p-3">

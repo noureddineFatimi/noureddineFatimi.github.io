@@ -1,7 +1,7 @@
 import dotenv from "dotenv";
 dotenv.config({ path: ".env.local" });
 
-import { createUIMessageStreamResponse, UIMessage } from "ai";
+import { createUIMessageStreamResponse, type UIMessage, type UIMessageChunk } from "ai";
 import { appendFile, mkdir } from "fs/promises";
 import {
   mapStoredMessagesToChatMessages,
@@ -16,7 +16,6 @@ import { requireEnv } from "../utils";
 import { AgentSession } from "./types";
 import { ReactAgent } from "langchain";
 import { redis, chatBurstLimit, chatDailyLimit } from "../redis";
-import { convertServerPatchToFullTree } from "next/dist/client/components/segment-cache/navigation";
 
 export async function initLogger(agentLogsFolderPath: string, runId: number, logFile: string) {
   await mkdir(agentLogsFolderPath, { recursive: true });
@@ -31,11 +30,18 @@ export async function log(message: string, logFile: string) {
   );
 }
 
-export function  getMessagesFromRedisSession(redisSession: AgentSession | null): BaseMessage[] {
+export function getMessagesFromRedisSession(redisSession: AgentSession | null): BaseMessage[] {
   if (!redisSession) {
     return [];
   }
-  return mapStoredMessagesToChatMessages(redisSession.messages, );
+  // Les anciennes sessions peuvent contenir un tour vide après un échec du modèle.
+  const messages = mapStoredMessagesToChatMessages(redisSession.messages);
+  const isEmptyReply = (message?: BaseMessage) =>
+    AIMessage.isInstance(message) && !message.tool_calls?.length &&
+    typeof message.content === "string" && !message.content.trim();
+  return messages.filter((message, index) =>
+    !isEmptyReply(message) && !(message.type === "human" && isEmptyReply(messages[index + 1]))
+  );
 }
 
 export function getLastMessages(previousMessages: BaseMessage[]): BaseMessage[] {
@@ -77,17 +83,39 @@ export async function handleChatRequest(agent: ReactAgent, question: string, ses
   const previousMessages = getMessagesFromRedisSession(redisSession); // historique "propre" : que des tours human/ai
   const humanMessage = new HumanMessage(question);
   const messagesForModel = getLastMessages([...previousMessages, humanMessage]);
-  const stream = agent.streamEvents({ messages: messagesForModel }, { version: "v2" });
-
-  return createUIMessageStreamResponse({
-    stream: toUIMessageStream(stream, {
-      onFinal: async (completion: string) => {
-          const updatedHistory = [...previousMessages, humanMessage, new AIMessage(completion)];
-          const trimmed = getLastMessages(updatedHistory);
-          await setMessagesInRedisSession(sessionId, mapChatMessagesToStoredMessages(trimmed));
-        },
-      }),
-  });
+  const events = agent.streamEvents({ messages: messagesForModel }, { version: "v2" });
+  let completion = "";
+  const stream = toUIMessageStream(events).pipeThrough(
+    new TransformStream<UIMessageChunk, UIMessageChunk>({
+      async transform(chunk, controller) {
+        if (chunk.type === "error") {
+          const status = chunk.errorText.match(/^\d{3}\b/)?.[0];
+          console.error("[chat]", process.env.LLM_MODEL, status === "402"
+            ? "HTTP 402 — Vérifiez les crédits ou l’abonnement du fournisseur."
+            : `Échec du flux${status ? ` (HTTP ${status})` : ""}.`);
+          controller.enqueue({ type: "error", errorText: "Assistant unavailable" });
+          return;
+        }
+        if (chunk.type === "text-delta") completion += chunk.delta;
+        // L'adaptateur appelle onFinal même en cas d'erreur ou d'interruption.
+        if (chunk.type === "finish") {
+          if (!completion.trim()) {
+            console.error("[chat] Réponse vide du modèle.");
+            controller.enqueue({ type: "error", errorText: "Assistant unavailable" });
+            return;
+          }
+          const history = getLastMessages([...previousMessages, humanMessage, new AIMessage(completion)]);
+          try {
+            await setMessagesInRedisSession(sessionId, mapChatMessagesToStoredMessages(history));
+          } catch {
+            console.error("[chat] Impossible de sauvegarder la conversation dans Redis.");
+          }
+        }
+        controller.enqueue(chunk);
+      },
+    })
+  );
+  return createUIMessageStreamResponse({ stream });
 }
 
 export async function restoreHistory(sessionId: string): Promise<UIMessage[]>{

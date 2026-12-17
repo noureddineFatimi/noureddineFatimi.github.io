@@ -13,9 +13,9 @@ export default function Home() {
     <main className="min-h-screen bg-background">
       <Header />
       <Hero />
-      <Skills />
       <Experience />
       <Projects />
+      <Skills />
       <Certifications />
       <Contact />
       <Footer />

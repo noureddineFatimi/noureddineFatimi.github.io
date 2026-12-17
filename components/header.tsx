@@ -13,7 +13,7 @@ const navigation = [
   { href: '#contact', label: 'Contact' },
 ]
 
-export function Header() {
+export function Header({ children }: { children: React.ReactNode }) {
   const [isOpen, setIsOpen] = useState(false)
   const toggle = useRef<HTMLButtonElement>(null)
 
@@ -57,7 +57,7 @@ export function Header() {
           aria-expanded={isOpen}
           aria-controls="main-links"
           onClick={() => setIsOpen(!isOpen)}
-          className="grid size-11 place-items-center rounded-lg hover:bg-secondary md:hidden"
+          className="ml-auto grid size-11 place-items-center rounded-lg hover:bg-secondary md:hidden"
         >
           {isOpen ? <X aria-hidden /> : <Menu aria-hidden />}
         </button>
@@ -66,7 +66,7 @@ export function Header() {
           className={`${isOpen ? 'flex' : 'hidden'}
             absolute inset-x-0 top-full max-h-[calc(100dvh-var(--header-height))] flex-col overflow-y-auto
             border-b border-border bg-background px-4 py-3 shadow-lg sm:px-6
-            md:static md:flex md:max-h-none md:flex-row md:gap-5 md:overflow-visible
+            md:static md:ml-auto md:flex md:max-h-none md:flex-row md:gap-5 md:overflow-visible
             md:border-0 md:p-0 md:shadow-none lg:gap-8`}
         >
           {navigation.map(({ href, label }) => (
@@ -82,6 +82,7 @@ export function Header() {
             </li>
           ))}
         </ul>
+        {children}
       </nav>
     </header>
   )

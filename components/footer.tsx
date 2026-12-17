@@ -39,9 +39,9 @@ export function Footer() {
             <ul className="space-y-2 text-sm">
               {[
                 { href: '#about', label: 'About' },
-                { href: '#skills', label: 'Skills' },
+                { href: '#projects', label: 'Work' },
                 { href: '#experience', label: 'Experience' },
-                { href: '#projects', label: 'Projects' },
+                { href: '#skills', label: 'Expertise' },
               ].map((link) => (
                 <li key={link.href}>
                   <a

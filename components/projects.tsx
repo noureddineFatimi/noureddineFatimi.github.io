@@ -1,192 +1,115 @@
-import { ExternalLink, GitBranch } from 'lucide-react'
+import { Database, FileCheck2, GitBranch, PanelsTopLeft } from 'lucide-react'
+
+const pipeline = [
+  { icon: PanelsTopLeft, action: 'Collect listings', tool: 'Playwright' },
+  { icon: FileCheck2, action: 'Validate and clean fields', tool: 'Python' },
+  { icon: Database, action: 'Store job offers', tool: 'PostgreSQL' },
+]
+
+function RepositoryLink({ repo, project }: { repo: string; project: string }) {
+  return (
+    <a
+      href={`https://github.com/noureddineFatimi/${repo}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="mt-3 inline-flex min-h-11 max-w-full scroll-my-3 items-center gap-2 rounded-sm font-semibold text-primary underline underline-offset-4 hover:decoration-2"
+    >
+      <GitBranch aria-hidden className="size-5 shrink-0" />
+      <span>View {project} on GitHub</span>
+    </a>
+  )
+}
+
+function OfferPipeline() {
+  return (
+    <figure className="mt-5 rounded-3xl bg-secondary p-5 sm:p-8 lg:row-span-2 lg:mt-0">
+      <figcaption className="text-lg font-semibold tracking-tight">From job posting to database</figcaption>
+      <ol className="my-5">
+        {pipeline.map(({ icon: Icon, action, tool }) => (
+          <li
+            key={action}
+            className="relative flex items-center gap-3 pb-5 last:pb-0 before:absolute before:inset-y-0 before:left-5 before:w-px before:bg-primary first:before:top-5 last:before:bottom-1/2"
+          >
+            <span className="relative grid size-10 shrink-0 place-items-center rounded-full bg-background text-primary">
+              <Icon aria-hidden className="size-5" />
+            </span>
+            <div className="flex grow flex-wrap items-baseline justify-between gap-x-3">
+              <span className="font-medium">{action}</span>
+              <span className="text-sm text-muted-foreground">{tool}</span>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p className="border-t border-primary/30 pt-4 text-[0.9375rem] leading-relaxed">
+        I plan to use <strong>dbt</strong> to prepare these records for analysis.
+      </p>
+    </figure>
+  )
+}
 
 export function Projects() {
-  const projects = [
-    {
-  title: 'ReKrute Data Platform',
-  description:
-    'Data engineering platform for collecting, validating, cleaning, and processing job offers from ReKrute through an orchestrated and containerized data pipeline.',
-  technologies: [
-    'Python',
-    'Apache Airflow',
-    'Docker Compose',
-    'Playwright',
-    'dbt',
-    'PostgreSQL',
-    'AI',
-  ],
-  highlights: [
-    'Automated job offer scraping with Playwright',
-    'Proxy management for reliable data collection',
-    'Data validation and cleaning pipeline',
-    'AI integration for intelligent data cleaning',
-    'Workflow orchestration with Apache Airflow',
-    'Containerized data pipeline with Docker Compose',
-    'Planned data transformation and analysis with dbt',
-  ],
-  status: 'Completed',
-  link: 'https://github.com/noureddineFatimi/Rekrute-data-platform',
-},
-    {
-      title: 'Personal AI Portfolio',
-      description:
-        'High-performance personal portfolio built with Next.js and TypeScript, featuring an intelligent AI chatbot designed to answer recruiters’ questions about projects, skills, and experience.',
-      technologies: [
-        'Next.js',
-        'TypeScript',
-        'React.js',
-        'LangChain',
-        'Upstash Redis',
-        'AI / RAG',
-        'Vercel',
-      ],
-      highlights: [
-        'AI-powered chatbot for recruiter interactions',
-        'Responsive and SEO-optimized interface',
-        'Conversation history and user session management',
-        'Redis caching for optimized response times',
-        'Continuous deployment with Vercel',
-      ],
-      status: 'Completed',
-      link: 'https://github.com/noureddineFatimi/noureddineFatimi.github.io',
-    },
-    {
-      title: 'Java Job Scraper & Analyzer',
-      description:
-        'A powerful desktop application in Java for scraping, storing, analyzing, and predicting job advertisement data. The application allows users to search job listings based on various filters, visualize trends using charts (JFreeChart), and predict required education levels using machine learning (Weka). All data is stored and queried through a MySQL database.',
-      technologies: [
-        'Java',
-        'MySQL',
-        'Weka',
-        'JFreeChart',
-        'Maven',
-        'Jsoup',
-      ],
-      highlights: [
-        'Automatically scrape job listings from online sources',
-        'Filter job ads by title, location, contract type, experience, or keyword',
-        'Predict the expected education level for a given job using Weka models',
-        'Interactive charts for analyzing job distribution by domain, city, contract type, etc.',
-      ],
-      status: 'Completed',
-      link:"https://github.com/noureddineFatimi/Job-Listing-Management-Application"
-    },
-  {
-  title: 'Sports Ball Detection & Tracking',
-  description:
-    'Real-time ball detection and tracking system for sports matches using deep learning and computer vision techniques to identify and track the ball in images and videos.',
-  technologies: [
-    'Python',
-    'YOLO',
-    'Deep Learning',
-    'Computer Vision',
-    'Google Colab',
-  ],
-  highlights: [
-    'Real-time ball detection in sports footage',
-    'Ball tracking across images and video frames',
-    'Deep learning-based object detection',
-    'Automatic annotations overlaid on output frames',
-    'Model experimentation and training with Google Colab',
-  ],
-  status: 'Completed',
-  link: 'https://github.com/noureddineFatimi/Football-Tracker',
-},
-  
-  ]
-
-  const statusColors = {
-    'In Development': 'bg-accent/10 text-accent border-accent/20',
-    'Completed': 'bg-primary/10 text-primary border-primary/20',
-  }
-
   return (
-    <section id="projects" className="py-24 sm:py-15 bg-card/50">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="space-y-12">
-          <div className="space-y-4">
-            <h2 className="text-4xl sm:text-5xl font-bold text-foreground">
-              Featured Projects
-            </h2>
-            <p className="text-xl text-foreground/60 max-w-2xl">
-              A selection of key projects showcasing technical expertise and problem-solving abilities
+    <section id="projects" aria-labelledby="work-title" className="portfolio-intro bg-background text-foreground">
+      <div className="mx-auto max-w-6xl px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8">
+        <h2 id="work-title" className="border-t pt-10 text-4xl font-bold tracking-[-0.04em] sm:pt-14 sm:text-5xl">
+          Selected Work
+        </h2>
+
+        <article className="mt-7 grid gap-x-16 sm:mt-10 lg:grid-cols-2">
+          <div className="self-end">
+            <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">ReKrute Data Platform</h3>
+            <p className="mt-3 max-w-[60ch] text-lg leading-relaxed sm:text-xl">
+              I built a pipeline that turns job postings from ReKrute into structured records you can query.
+            </p>
+            <p className="mt-4 max-w-[65ch] leading-relaxed text-muted-foreground">
+              I used Apache Airflow to coordinate collection and validation so that each
+              posting is checked before it reaches PostgreSQL. Docker Compose starts the
+              services together.
             </p>
           </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {projects.map((project, index) => (
-              <div
-                key={index}
-                className="group relative bg-background border border-border rounded-xl overflow-hidden hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10"
-              >
-                <div className="p-6 space-y-4">
-                  {/* Header */}
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <h3 className="text-xl font-semibold text-foreground group-hover:text-primary transition-colors">
-                        {project.title}
-                      </h3>
-                    </div>
-                    <span
-                      className={`inline-block px-3 py-1 text-xs font-medium rounded-full border ${
-                        statusColors[project.status as keyof typeof statusColors]
-                      }`}
-                    >
-                      {project.status}
-                    </span>
-                  </div>
-
-                  {/* Description */}
-                  <p className="text-foreground/70 leading-relaxed text-sm">
-                    {project.description}
-                  </p>
-
-                  {/* Technologies */}
-                  <div className="pt-2">
-                    <div className="flex flex-wrap gap-2">
-                      {project.technologies.map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2.5 py-1 bg-secondary text-foreground/70 text-xs font-medium rounded border border-border/50 group-hover:border-primary/30 transition-colors"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Highlights */}
-                  <div className="pt-2">
-                    <ul className="space-y-1.5">
-                      {project.highlights.map((highlight, idx) => (
-                        <li
-                          key={idx}
-                          className="flex items-start gap-2 text-sm text-foreground/60"
-                        >
-                          <span className="text-accent mt-1">✓</span>
-                          <span>{highlight}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Links */}
-                  <div className="flex gap-3 pt-4 border-t border-border/50">
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-foreground/70 hover:text-primary transition-colors"
-                    >
-                      <GitBranch className="w-4 h-4" />
-                      Code
-                    </a>
-                    
-                  </div>
-                </div>
-              </div>
-            ))}
+          <OfferPipeline />
+          <div>
+            <RepositoryLink repo="Rekrute-data-platform" project="ReKrute" />
           </div>
+        </article>
+
+        <article className="mt-9 grid gap-x-16 gap-y-3 border-t py-9 sm:mt-12 sm:py-12 lg:grid-cols-2">
+          <div>
+            <h3 className="text-2xl font-semibold tracking-tight">Personal AI Portfolio</h3>
+            <p className="mt-3 max-w-[60ch] leading-relaxed">
+              I built this Next.js portfolio so visitors can ask about my work, read answers
+              as they arrive and pick up a conversation after reloading the page.
+            </p>
+          </div>
+          <div>
+            <p className="max-w-[65ch] leading-relaxed text-muted-foreground">
+              The browser keeps a session ID in the current tab. I use that ID to retrieve
+              the conversation from Redis, so the browser can restore earlier messages
+              without sending the full exchange with each question.
+            </p>
+            <RepositoryLink repo="noureddineFatimi.github.io" project="the portfolio" />
+          </div>
+        </article>
+
+        <div className="grid gap-x-16 lg:grid-cols-2">
+          <article className="grid grid-rows-[auto_1fr_auto] justify-items-start border-t py-9 sm:pt-12 lg:pb-0">
+            <h3 className="text-2xl font-semibold tracking-tight">Java Job Scraper &amp; Analyzer</h3>
+            <p className="mt-3 max-w-[65ch] leading-relaxed text-muted-foreground">
+              I built a Java desktop app for comparing job ads by city, experience and contract type.
+              I stored listings in MySQL so users can filter them without scraping again.
+              JFreeChart plots the distribution of jobs, and Weka estimates the education level a role requires.
+            </p>
+            <RepositoryLink repo="Job-Listing-Management-Application" project="the Java app" />
+          </article>
+          <article className="grid grid-rows-[auto_1fr_auto] justify-items-start border-t pt-9 sm:pt-12">
+            <h3 className="text-2xl font-semibold tracking-tight">Sports Ball Detection &amp; Tracking</h3>
+            <p className="mt-3 max-w-[65ch] leading-relaxed text-muted-foreground">
+              I used YOLO to locate the ball in football footage. To show how it moves across
+              frames, I drew its path over the video so viewers can follow the trajectory
+              alongside the action.
+            </p>
+            <RepositoryLink repo="Football-Tracker" project="the football tracker" />
+          </article>
         </div>
       </div>
     </section>

@@ -110,13 +110,13 @@ export function PortfolioChat({ variant = 'modal', initialOpen = false }: Portfo
 
   const panel = (
     <section aria-label="Portfolio assistant" className={`flex w-full flex-col overflow-hidden rounded-3xl border border-border bg-card text-card-foreground shadow-[0_24px_80px_rgba(69,44,130,0.18)] ${variant === 'modal' ? 'h-full max-w-none' : 'h-[min(620px,calc(100dvh-2rem))] max-w-[450px]'}`}> 
-      <header className="flex flex-row gap-3 items-center border-b border-border bg-background px-4 py-3 text-primary-foreground">
+      <header className="flex flex-row gap-3 items-center border-b border-border bg-background px-4 py-3 text-foreground">
         
           <div className='text-accent'><Sparkles className="size-4" aria-hidden="true" /></div>
           <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-accent"> Portfolio AI assistant</p>
         
         {variant === 'modal' &&
-        <button type="button" onClick={() => setOpen(false)} aria-label="Close assistant" className="rounded-lg p-1.5 transition hover:bg-primary-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+        <button type="button" onClick={() => setOpen(false)} aria-label="Close assistant" className="rounded-lg p-1.5 transition hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
           <X className="size-4" />
         </button>}
       </header>
@@ -127,12 +127,13 @@ export function PortfolioChat({ variant = 'modal', initialOpen = false }: Portfo
         </div> 
         : 
         messages.length === 0 ? 
-        <div className="rounded-2xl px-4 py-6 text-center text-xs leading-5" style={{width:"100%", height:"100%",display:"flex", flexDirection:"column",justifyContent:"center", alignItems:"center", color:"white", fontWeight:"bold", fontSize:"2rem", lineHeight:"2rem"}}> <div>Ask me about my projects, experience, or skills.</div>
+        <div className="flex size-full items-center justify-center rounded-2xl px-4 py-6 text-center text-[2rem] leading-8 font-bold">
+          Ask me about my projects, experience, or skills.
         </div> 
         : 
         messages.map((message) => 
         <div key={message.id} className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-          <div className={`max-w-[85%] whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2.5 text-[0.8125rem] leading-5 ${message.role === 'user' ? 'rounded-br-sm bg-primary text-white' : 'rounded-bl-sm bg-secondary text-secondary-foreground'}`}>
+          <div className={`max-w-[85%] whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2.5 text-[0.8125rem] leading-5 ${message.role === 'user' ? 'rounded-br-sm bg-primary text-primary-foreground' : 'rounded-bl-sm bg-secondary text-secondary-foreground'}`}>
             <ReactMarkdown>{messageText(message) || (isStreaming && message.role === 'assistant' ? '...' : '')}</ReactMarkdown>
           </div>
         </div>)}

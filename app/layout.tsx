@@ -1,5 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
+import { THEME_KEY } from '@/lib/theme'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -30,7 +31,16 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="bg-background">
+    <html lang="en" className="bg-background" suppressHydrationWarning>
+      <head>
+        {/* Apply the saved override before the first paint. CSS handles automatic mode. */}
+        <script dangerouslySetInnerHTML={{ __html: `
+          try {
+            const theme = localStorage.getItem('${THEME_KEY}')
+            if (theme === 'light' || theme === 'dark') document.documentElement.classList.add(theme)
+          } catch {}
+        ` }} />
+      </head>
       <body className="antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

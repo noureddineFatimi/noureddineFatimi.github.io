@@ -22,7 +22,7 @@ export function Header() {
       <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
         <div className="flex items-center justify-between">
           <Link href="/" className="font-bold text-xl sm:text-2xl text-primary">
-            <span style={{fontFamily: "monospace"}}>nelfatimi.dev</span>
+            <span style={{fontFamily: "monospace"}}>nelfatimi.is-a.dev</span>
           </Link>
 
           {/* Desktop Navigation */}

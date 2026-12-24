@@ -5,7 +5,7 @@ export function Experience() {
     {
       company: 'VTC France',
       position: 'Front-End & AI Developer',
-      period: 'Oct 2026 - Nov 2026 (2 months)',
+      period: 'Oct 2026 - Dec 2026 (3 months)',
       location: 'Casablanca, Morocco',
       type: 'CDD',
       highlights: [
